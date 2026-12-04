@@ -1,41 +1,32 @@
-﻿# Firefly 博客一键发布：构建 -> 同步产物 -> 推送 GitHub Pages
-# 用法：在 K:\Blog 下执行  .\deploy.ps1
-$SRC = $PSScriptRoot
-$DST = Join-Path $PSScriptRoot '.deploy-repo'
+# 一键发布：提交源码并推送 source 分支
+# GitHub Actions 自动构建（字体子集 / 图片优化 / Pagefind / preload）并发布到 GitHub Pages
+# 用法：在 K:\Blog 下执行  .\deploy.ps1  [-Message "post: 标题"]
+param(
+    [string]$Message = ""
+)
 
 $ErrorActionPreference = 'Stop'
+Set-Location $PSScriptRoot
 
-if (-not (Test-Path (Join-Path $SRC 'package.json'))) { throw "源码目录不存在：$SRC" }
+if (-not $Message) {
+    $Message = 'post: ' + (Get-Date -Format 'yyyy-MM-dd HH:mm')
+}
 
-Write-Host '[1/4] 构建（pnpm build，Firefly 专用构建链）…'
-Push-Location $SRC
-try {
-    pnpm build
-    if ($LASTEXITCODE -ne 0) { throw '构建失败，已中止发布' }
-} finally { Pop-Location }
-
-$dist = Join-Path $SRC 'dist'
-$idx = Join-Path $dist 'index.html'
-if (-not (Test-Path $idx)) { throw '没有 dist/index.html，构建未产出，已中止' }
-if ((Get-Item $idx).Length -lt 50000) { throw 'index.html 异常偏小（疑似空构建），已中止' }
-
-Write-Host '[2/4] 同步产物到部署仓库 …'
-robocopy $dist $DST /MIR /XD .git /NFL /NDL /NJH /NJS /NP | Out-Null
-if ($LASTEXITCODE -ge 8) { throw "robocopy 同步失败，退出码 $LASTEXITCODE" }
-
-Write-Host '[3/4] 提交 …'
-git -C $DST add -A
-git -C $DST diff --cached --quiet
-if ($LASTEXITCODE -eq 0) {
-    Write-Host '产物没有变化，跳过推送。'
+Write-Host '[1/3] 检查改动…'
+git add -A
+$dirty = (git status --porcelain)
+if (-not $dirty) {
+    Write-Host '没有改动，跳过。'
     return
 }
-git -C $DST commit -q -m ('deploy: ' + (Get-Date -Format 'yyyy-MM-dd HH:mm'))
 
-Write-Host '[4/4] 推送 …'
-git -C $DST push origin master
-if ($LASTEXITCODE -ne 0) {
-    throw '推送失败。remote 走 ssh.github.com:443，正常不需要代理；若线路异常，再开 Clash 重试。'
-}
+Write-Host '[2/3] 提交…'
+git commit -q -m $Message
 
-Write-Host '已发布：https://reverser9n6h12.me （GitHub Pages 约 1 分钟后生效）'
+Write-Host '[3/3] 推送 source（触发 Actions 构建发布）…'
+git push origin source
+if ($LASTEXITCODE -ne 0) { throw '推送失败：检查网络或 SSH key' }
+
+Write-Host ''
+Write-Host '已推送。GitHub Actions 约 1-2 分钟后完成构建并更新线上。'
+Write-Host '进度：https://github.com/shi3435254161-lgtm/reverser9n6h12.me/actions'

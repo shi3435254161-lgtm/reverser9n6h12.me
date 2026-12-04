@@ -6,6 +6,7 @@ series: CET-6速通
 author: 9n6h12
 image: /img/background/cetjiang.webp
 published: 2026-12-01T21:17:00+08:00
+seriesOrder: 1
 ---
 在正式开始更新这个系列之前，我先说明一下写这个专栏的目的：
 
