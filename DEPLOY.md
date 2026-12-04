@@ -15,26 +15,26 @@ git commit -m "chore: blog source"
 git push origin source
 ```
 
-- `source` 分支只存源码；`master` 继续存 `dist` 产物（旧流程 deploy.ps1 不变）。
-- GitHub Actions（`.github/workflows/build.yml`）在每次 push 时跑完整构建链，验证字体子集、Pagefind、预热注入都能过。
+- `source` 分支只存源码；`master` 继续存 `dist` 产物。
+- 自动部署见下一节；`deploy.ps1` 仍可手动兜底。
 
-## 2. Cloudflare Pages（推荐，自动跑 pnpm run build 全链）
+## 2. 自动部署（GitHub Actions → 现有 GitHub Pages）
 
-1. https://dash.cloudflare.com → Workers & Pages → Create → Pages → Connect to Git
-2. 选仓库 `shi3435254161-lgtm/reverser9n6h12.me`，分支选 **source**
-3. 构建设置：
+`.github/workflows/deploy.yml`：push 到 `source` 分支后自动
 
-| 项 | 值 |
-|---|---|
-| Framework preset | Astro |
-| Build command | `pnpm run build` |
-| Build output directory | `dist` |
-| Node version（环境变量） | `NODE_VERSION=22` |
-| 环境变量 | `NODE_OPTIONS=--max-old-space-size=4096` |
+1. 装依赖（pnpm）→ 跑 `pnpm run build` 全链（字体子集 / preload 注入 / Pagefind 索引）
+2. 把 `dist` 强制推送到 `master`（`force_orphan` 保持单次提交，产物不含历史）
+3. 你原来的 GitHub Pages（`master` 分支）自动发布，域名 `reverser9n6h12.me` 不变
 
-4. 部署成功后绑定自定义域 `reverser9n6h12.me`（在 Pages → Custom domains），再把原 GitHub Pages 的 CNAME 切过来。
+**一次性开关**：仓库 Settings → Actions → General → Workflow permissions → 选 **Read and write permissions**，否则推送步骤会被拒。
 
-> 构建链已包含：GitHub 卡片数据 → LQIP → Astro 构建 → 字体子集化 → 首屏字体 preload 注入 → 内联脚本压缩 → Pagefind 索引。无需任何本地操作。
+之后日常只剩 `git add . && git commit -m "post: xxx" && git push`，1–2 分钟后线上更新，本地完全不用构建。
+
+> `deploy.ps1` 可以留着手动兜底，也可以删掉。
+
+### （可选）Cloudflare Pages
+
+不想用 GitHub Pages 时才需要：Pages → Connect to Git → 分支 `source`，Build command `pnpm run build`，Output `dist`，环境变量 `NODE_VERSION=22`。
 
 ## 3. 评论（giscus）
 
