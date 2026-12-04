@@ -1,0 +1,38 @@
+{
+	"name": "OVERTHINKER · 9n6h12 的逆向笔记",
+	"short_name": "OVERTHINKER",
+	"description": "CTF 二进制安全、移动端系统安全与逆向分析的学习笔记",
+	"lang": "zh-CN",
+	"start_url": "/",
+	"scope": "/",
+	"display": "standalone",
+	"orientation": "portrait-primary",
+	"background_color": "#120f17",
+	"theme_color": "#7c3aed",
+	"icons": [
+		{
+			"src": "/pwa/icon-192.png",
+			"sizes": "192x192",
+			"type": "image/png",
+			"purpose": "any maskable"
+		},
+		{
+			"src": "/pwa/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "any maskable"
+		}
+	],
+	"shortcuts": [
+		{
+			"name": "全部文章",
+			"url": "/archive/",
+			"icons": [{ "src": "/pwa/icon-192.png", "sizes": "192x192" }]
+		},
+		{
+			"name": "搜索",
+			"url": "/search/",
+			"icons": [{ "src": "/pwa/icon-192.png", "sizes": "192x192" }]
+		}
+	]
+}

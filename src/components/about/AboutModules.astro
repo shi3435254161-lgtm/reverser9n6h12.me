@@ -1,0 +1,93 @@
+---
+import { Icon } from "astro-icon/components";
+---
+
+{/* ================================================================
+    关于页小模块：当前在学什么（进度条）+ 装备栏 + 时间线
+    ================================================================ */}
+<div class="about-modules grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+
+  {/* ── 模块 1：正在攻克（学习进度） ── */}
+  <div class="module-card card-base p-5">
+    <h3 class="flex items-center gap-2 font-bold text-lg mb-4">
+      <span class="w-8 h-8 rounded-lg bg-(--primary)/10 flex items-center justify-center">
+        <Icon name="material-symbols:rocket-launch-rounded" class="text-(--primary) text-lg" />
+      </span>
+      正在攻克
+    </h3>
+    <div class="space-y-4">
+      {[
+        { name: "CET-6 速通", progress: 45, note: "12 月考试冲刺" },
+        { name: "pwn.college Computing 101", progress: 60, note: "14 / 23 关" },
+        { name: "安卓逆向 & 混淆对抗", progress: 30, note: "长期战线" },
+      ].map((item) => (
+        <div>
+          <div class="flex justify-between text-sm mb-1.5">
+            <span class="font-medium text-(--text-1)">{item.name}</span>
+            <span class="text-(--text-3) tabular-nums">{item.progress}%</span>
+          </div>
+          <div class="progress-track h-2 rounded-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden">
+            <div
+              class="progress-fill h-full rounded-full"
+              style={`width: ${item.progress}%; background: linear-gradient(90deg, oklch(0.6 0.15 var(--hue)), oklch(0.78 0.13 var(--hue)));`}
+            >
+            </div>
+          </div>
+          <p class="text-xs text-(--text-3) mt-1">{item.note}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  {/* ── 模块 2：装备栏（技术栈） ── */}
+  <div class="module-card card-base p-5">
+    <h3 class="flex items-center gap-2 font-bold text-lg mb-4">
+      <span class="w-8 h-8 rounded-lg bg-(--primary)/10 flex items-center justify-center">
+        <Icon name="material-symbols:construction-rounded" class="text-(--primary) text-lg" />
+      </span>
+      装备栏
+    </h3>
+    <div class="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
+      {[
+        { cat: "逆向三件套", items: "IDA · Ghidra · x64dbg" },
+        { cat: "移动端", items: "JADX · Frida · Objection" },
+        { cat: "调试利器", items: "gdb · gdb-multiarch" },
+        { cat: "脚本", items: "Python · Bash · JS" },
+        { cat: "CTF 平台", items: "pwn.college · HackTheBox" },
+        { cat: "写作", items: "Obsidian · Markdown" },
+      ].map((row) => (
+        <div class="equip-row flex flex-col">
+          <span class="text-xs text-(--text-3)">{row.cat}</span>
+          <span class="font-medium text-(--text-2)">{row.items}</span>
+        </div>
+      ))}
+    </div>
+  </div>
+</div>
+
+{/* ── 模块 3：博客时间线 ── */}
+<div class="module-card card-base p-5 mb-4">
+  <h3 class="flex items-center gap-2 font-bold text-lg mb-4">
+    <span class="w-8 h-8 rounded-lg bg-(--primary)/10 flex items-center justify-center">
+      <Icon name="material-symbols:timeline-rounded" class="text-(--primary) text-lg" />
+    </span>
+    博客时间线
+  </h3>
+  <div class="timeline relative pl-6">
+    <div class="timeline-line absolute left-[9px] top-2 bottom-2 w-0.5 bg-(--line-divider)"></div>
+    {[
+      { date: "2026-12", title: "博客换装 Firefly → 紫色主题 + 霞鹜文楷", icon: "material-symbols:palette" },
+      { date: "2026-11", title: "系统性刷 pwn.college，开 Computing 101 系列", icon: "material-symbols:bug-report" },
+      { date: "2026-10", title: "CET-4 通过 → 直接报名 CET-6 速通计划", icon: "material-symbols:school" },
+      { date: "2026-09", title: "博客上线，开始沉淀逆向笔记", icon: "material-symbols:rocket-launch" },
+    ].map((node) => (
+      <div class="timeline-node relative pb-4 last:pb-0">
+        <div class="node-dot absolute -left-6 top-1 w-4 h-4 rounded-full bg-(--primary) ring-4 ring-(--card-bg) flex items-center justify-center">
+          <div class="w-1.5 h-1.5 rounded-full bg-white/90"></div>
+        </div>
+        <span class="text-xs text-(--text-3) font-mono">{node.date}</span>
+        <p class="text-sm text-(--text-2) font-medium mt-0.5">{node.title}</p>
+      </div>
+    ))}
+  </div>
+</div>

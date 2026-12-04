@@ -1,0 +1,104 @@
+---
+// 首访加载屏：萤火虫光环（纯 CSS，sessionStorage 控制只播一次）
+// swup 切页不重播；500ms 内加载完直接淡出，不拖慢白屏时间
+---
+<div id="preloader" aria-hidden="true">
+  <div class="preloader-ring">
+    <div class="firefly-orbit">
+      <span class="firefly-dot"></span>
+    </div>
+    <div class="preloader-text">OVERTHINKER</div>
+  </div>
+</div>
+
+<style is:global>
+  #preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--page-bg, #fafafa);
+    transition: opacity 0.5s ease, visibility 0.5s ease;
+  }
+  #preloader.done {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .preloader-ring {
+    position: relative;
+    width: 88px;
+    height: 88px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .firefly-orbit {
+    position: absolute;
+    inset: 0;
+    animation: preloader-spin 1.2s linear infinite;
+  }
+  .firefly-dot {
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    border-radius: 9999px;
+    background: var(--primary, #7c3aed);
+    box-shadow: 0 0 12px 3px color-mix(in oklch, var(--primary, #7c3aed) 65%, transparent);
+    /* 萤火虫呼吸 */
+    animation: preloader-glow 0.8s ease-in-out infinite alternate;
+  }
+  @keyframes preloader-spin {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes preloader-glow {
+    from { opacity: 0.5; box-shadow: 0 0 6px 1px color-mix(in oklch, var(--primary, #7c3aed) 40%, transparent); }
+    to { opacity: 1; box-shadow: 0 0 16px 5px color-mix(in oklch, var(--primary, #7c3aed) 75%, transparent); }
+  }
+  .preloader-text {
+    position: absolute;
+    top: calc(100% + 18px);
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.68rem;
+    letter-spacing: 0.35em;
+    font-weight: 600;
+    color: var(--text-2, #555);
+    white-space: nowrap;
+    opacity: 0.7;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .firefly-orbit { animation: none; }
+    .firefly-dot { animation: none; opacity: 1; }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var el = document.getElementById("preloader");
+    if (!el) return;
+    // swup 切页 / 同会话二次进入不重播
+    if (sessionStorage.getItem("preloaderShown") === "1") {
+      el.remove();
+      return;
+    }
+    function done() {
+      el.classList.add("done");
+      setTimeout(function () { el.remove(); }, 600);
+    }
+    sessionStorage.setItem("preloaderShown", "1");
+    if (document.readyState === "complete") {
+      // 极端情况：脚本解析时页面已加载完——直接短播后收场
+      setTimeout(done, 350);
+    } else {
+      window.addEventListener("load", done, { once: true });
+      // 兜底：无论 load 事件是否丢失，最多 2.5s 强制收场
+      setTimeout(done, 2500);
+    }
+  })();
+</script>

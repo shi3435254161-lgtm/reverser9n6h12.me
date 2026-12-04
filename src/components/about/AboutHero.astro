@@ -1,0 +1,77 @@
+---
+import { Icon } from "astro-icon/components";
+import { profileConfig } from "@/config/profileConfig";
+import { siteConfig } from "@/config/siteConfig";
+---
+
+{/* ================================================================
+    关于页头图卡：头像 + 身份徽章 + 社交链接（升级版）
+    ================================================================ */}
+<div class="about-hero card-base overflow-hidden relative mb-4">
+  {/* 顶部渐变装饰条 */}
+  <div class="hero-banner absolute top-0 left-0 right-0 h-20 opacity-90 pointer-events-none" style="background: linear-gradient(120deg, oklch(0.6 0.15 var(--hue) / 0.35), oklch(0.8 0.12 var(--hue) / 0.2) 60%, transparent);"></div>
+
+  <div class="relative px-6 sm:px-9 pt-8 pb-6">
+    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
+      {/* 头像：呼吸光环 */}
+      <div class="relative shrink-0 group">
+        <div class="avatar-ring absolute -inset-2 rounded-full animate-pulse-slow" style="background: conic-gradient(from 180deg, oklch(0.7 0.14 var(--hue) / 0.5), transparent 40%, oklch(0.8 0.12 var(--hue) / 0.4));"></div>
+        <img
+          src={profileConfig.avatar.startsWith("assets/") ? "/" + profileConfig.avatar : profileConfig.avatar}
+          alt={profileConfig.name}
+          class="relative w-28 h-28 rounded-full object-cover ring-4 ring-white/60 dark:ring-white/10 shadow-xl"
+          loading="eager"
+        />
+      </div>
+
+      <div class="flex-1 text-center sm:text-left min-w-0">
+        <h1 class="text-3xl font-bold mb-1 text-(--text-1)">{profileConfig.name}</h1>
+        <p class="text-(--text-2) italic mb-3">{profileConfig.bio}</p>
+
+        {/* 身份徽章 */}
+        <div class="flex flex-wrap gap-2 justify-center sm:justify-start">
+          {[
+            { icon: "material-symbols:terminal", label: "CTF / 逆向" },
+            { icon: "material-symbols:android", label: "移动安全" },
+            { icon: "material-symbols:psychology", label: "AI 安全" },
+            { icon: "material-symbols:school", label: "终身学习者" },
+          ].map((badge) => (
+            <span class="badge-chip inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border border-(--line-divider) bg-black/[0.03] dark:bg-white/[0.06] text-(--text-2)">
+              <Icon name={badge.icon} class="text-(--primary) text-sm" />
+              {badge.label}
+            </span>
+          ))}
+        </div>
+
+        {/* 社交链接 */}
+        <div class="flex flex-wrap gap-3 mt-4 justify-center sm:justify-start">
+          {profileConfig.links.map((link) => (
+            <a
+              href={link.url}
+              target={link.url.startsWith("http") ? "_blank" : undefined}
+              rel={link.url.startsWith("http") ? "noopener noreferrer" : undefined}
+              class="social-btn inline-flex items-center justify-center w-10 h-10 rounded-xl border border-(--line-divider) text-(--text-2) hover:text-(--primary) hover:border-(--primary)/50 hover:-translate-y-0.5 transition-all duration-300"
+              title={link.name}
+              aria-label={link.name}
+            >
+              <Icon name={link.icon} class="text-lg" />
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .animate-pulse-slow {
+    animation: about-ring-pulse 4s ease-in-out infinite;
+  }
+  @keyframes about-ring-pulse {
+    0%, 100% { opacity: 0.5; transform: scale(1); filter: blur(6px); }
+    50% { opacity: 1; transform: scale(1.06); filter: blur(10px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-pulse-slow { animation: none; }
+  }
+</style>

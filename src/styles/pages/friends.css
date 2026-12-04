@@ -1,0 +1,57 @@
+/* 友链页专属：友链卡片网格 */
+
+.friends-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: 0.75rem;
+}
+
+/* ============================================
+ * 魔改层：友链卡片进场交错 + 悬浮光晕
+ * ============================================ */
+
+/* 进场交错：每张卡片延迟 60ms 上浮（与全站 .onload-animation 同曲线） */
+.friend-card {
+  opacity: 0;
+  animation: friend-card-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.friend-card:nth-child(1) { animation-delay: 60ms; }
+.friend-card:nth-child(2) { animation-delay: 120ms; }
+.friend-card:nth-child(3) { animation-delay: 180ms; }
+.friend-card:nth-child(4) { animation-delay: 240ms; }
+.friend-card:nth-child(5) { animation-delay: 300ms; }
+.friend-card:nth-child(n+6) { animation-delay: 360ms; }
+
+@keyframes friend-card-in {
+  from { opacity: 0; transform: translateY(1.25rem) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* 悬浮：卡片升起 + 头像微转 */
+.friend-card:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in oklch, var(--primary) 45%, transparent);
+}
+.friend-card {
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s,
+    box-shadow 0.45s;
+}
+.friend-card:hover {
+  box-shadow: 0 12px 32px -12px color-mix(in oklch, var(--primary) 35%, transparent);
+}
+
+/* 头像光晕：hover 时主题色环亮起 */
+.friend-card img {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.friend-card:hover img {
+  transform: scale(1.08) rotate(2deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .friend-card { animation: none; opacity: 1; }
+  .friend-card:hover { transform: none; }
+  .friend-card:hover img { transform: none; }
+}
