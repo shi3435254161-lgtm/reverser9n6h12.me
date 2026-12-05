@@ -462,3 +462,56 @@ const navTitle = siteConfig.navbar.title || siteConfig.title;
         }
     }
 </script>
+
+<script is:inline>
+    /* 抽屉开合：内联经典脚本，页面解析完即可用，不依赖主 JS 包何时下载完。
+       手机上主包可能慢几秒，之前会出现"抽屉滑出来了但里面点不动"的问题。 */
+    (function () {
+        function panelEl() { return document.getElementById("nav-menu-panel"); }
+        function btnEl() { return document.getElementById("nav-menu-switch"); }
+
+        function setOpen(open) {
+            var p = panelEl();
+            if (!p) return;
+            p.classList.toggle("float-panel-closed", !open);
+            p.inert = !open;
+            p.setAttribute("aria-hidden", String(!open));
+            var b = btnEl();
+            if (b) b.setAttribute("aria-expanded", String(open));
+            document.body.classList.toggle("menu-open", open);
+        }
+
+        function bind() {
+            var b = btnEl();
+            if (b && !b.__navMenuInlineBound) {
+                b.__navMenuInlineBound = true;
+                b.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    var p = panelEl();
+                    if (!p) return;
+                    setOpen(p.classList.contains("float-panel-closed"));
+                });
+            }
+        }
+
+        bind();
+        document.addEventListener("astro:page-load", bind);
+        document.addEventListener("swup:page:view", bind);
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", bind);
+        }
+
+        /* 遮罩 / 关闭按钮 / 抽屉内链接：早于主包也能收起 */
+        document.addEventListener("click", function (e) {
+            var t = e.target;
+            if (!(t instanceof Element)) return;
+            if (
+                t.closest(".mobile-menu-scrim") ||
+                t.closest(".mobile-menu-close") ||
+                t.closest(".mobile-menu-drawer a[href]")
+            ) {
+                setOpen(false);
+            }
+        });
+    })();
+</script>

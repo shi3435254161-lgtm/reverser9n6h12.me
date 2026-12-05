@@ -41,6 +41,7 @@
 | `src/components/controls/MobileTabBar.astro` | 移动端底部 Tab 栏 |
 | — | 移动端抽屉改为「打开/关闭时同步设置 inert」，不再等主 JS 包的观察器（慢网下会点不动） |
 | `src/components/layout/PostPage.astro` | 支持 `excludeSlug`，首页把头条文章从列表里去掉，避免同一篇出现两次 |
+| `src/components/layout/NavMenuPanel.astro` | 抽屉开合改为内联经典脚本（不等打包 JS），慢网/弱设备也能点 |
 | `src/components/features/Extras.astro` | 控制台彩蛋 / Konami 二进制雨 / 光标聚光 / 滚动渐显 / 文章滑动切换 |
 | `src/styles/polish.css` | 观感打磨层：颗粒、视差、标点、首字下沉、标题标记、引用/表格、进度环、代码块圆点等 |
 | `public/manifest.webmanifest` | PWA 清单 |

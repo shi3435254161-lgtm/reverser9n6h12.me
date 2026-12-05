@@ -254,22 +254,6 @@ function loadButtonScript() {
         };
     }
 
-    let menuBtn = document.getElementById("nav-menu-switch");
-    if (menuBtn) {
-        menuBtn.onclick = function () {
-            let menuPanel = document.getElementById("nav-menu-panel");
-            if (menuPanel) {
-                menuPanel.classList.toggle("float-panel-closed");
-                // 同步 inert/aria：移动端主 JS 包可能还没跑完，不能等观察器，
-                // 否则抽屉看起来打开了，里面所有链接都会因为 inert 而点不动。
-                const closed = menuPanel.classList.contains("float-panel-closed");
-                menuPanel.inert = closed;
-                menuPanel.setAttribute("aria-hidden", String(closed));
-                menuBtn.setAttribute("aria-expanded", String(!closed));
-            }
-        };
-    }
-
     let musicBtn = document.getElementById("music-player-switch");
     if (musicBtn) {
         musicBtn.onclick = function () {
