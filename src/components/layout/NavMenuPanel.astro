@@ -405,7 +405,13 @@ const navTitle = siteConfig.navbar.title || siteConfig.title;
     document.addEventListener("click", (e) => {
         const t = e.target;
         if (t instanceof Element && t.closest(".mobile-menu-scrim, .mobile-menu-close")) {
-            document.getElementById("nav-menu-panel")?.classList.add("float-panel-closed");
+            const panel = document.getElementById("nav-menu-panel");
+            if (panel) {
+                panel.classList.add("float-panel-closed");
+                panel.inert = true;
+                panel.setAttribute("aria-hidden", "true");
+                document.getElementById("nav-menu-switch")?.setAttribute("aria-expanded", "false");
+            }
         }
     });
 
@@ -415,7 +421,13 @@ const navTitle = siteConfig.navbar.title || siteConfig.title;
     document.addEventListener("click", (e) => {
         const t = e.target;
         if (t instanceof Element && t.closest(".mobile-menu-drawer a[href]")) {
-            document.getElementById("nav-menu-panel")?.classList.add("float-panel-closed");
+            const panel = document.getElementById("nav-menu-panel");
+            if (panel) {
+                panel.classList.add("float-panel-closed");
+                panel.inert = true;
+                panel.setAttribute("aria-hidden", "true");
+                document.getElementById("nav-menu-switch")?.setAttribute("aria-expanded", "false");
+            }
         }
     });
 

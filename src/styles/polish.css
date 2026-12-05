@@ -335,3 +335,29 @@ figure.expressive-code.frame::before {
 		display: none;
 	}
 }
+
+/* ── F1 移动端底部 Tab 栏：全局间距修正（组件内 scoped body 规则不生效，这里补齐） ── */
+@media (max-width: 767px) {
+	body {
+		padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+	}
+	/* 浮动按钮（回顶/设置/音乐）整体上移，避免被底栏压住 */
+	.floating-controls-container {
+		bottom: calc(5.8rem + env(safe-area-inset-bottom, 0px)) !important;
+	}
+	/* 抽屉打开时收起底栏，避免遮挡与误触 */
+	.mobile-tabbar {
+		transition:
+			transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+			opacity 0.25s ease;
+	}
+	body.menu-open .mobile-tabbar {
+		transform: translateY(140%);
+		opacity: 0;
+		pointer-events: none;
+	}
+	/* 分页、文章上下篇、评论框底部留白 */
+	#mobile-bottom-sidebar {
+		margin-bottom: 1rem;
+	}
+}
