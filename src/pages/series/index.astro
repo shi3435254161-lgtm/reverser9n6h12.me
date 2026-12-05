@@ -27,7 +27,11 @@ const totalPosts = seriesList.reduce((sum, series) => sum + series.count, 0);
             <div class="grid grid-cols-[repeat(auto-fit,minmax(20rem,1fr))] items-start gap-4 mb-4">
                 {
                     seriesList.map((series) => (
-                        <div class="series-acc card-base overflow-hidden">
+                        <div
+                            class="series-acc card-base overflow-hidden"
+                            id={encodeURIComponent(series.name)}
+                            style="scroll-margin-top: 6rem;"
+                        >
                             <button
                                 type="button"
                                 aria-expanded="false"

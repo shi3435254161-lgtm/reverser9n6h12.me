@@ -24,6 +24,8 @@
 | `src/pages/series/index.astro` | 官方系列页；每条系列加「已读 X/Y · 百分比」进度条 |
 | `src/pages/tags/index.astro` | 官方标签页；标签按文章数做字号/透明度热度分级 |
 | `src/pages/posts/[...slug].astro` | 末尾加阅读记录脚本（localStorage `readPosts`） |
+| `src/pages/[...page].astro` | 首页加头条卡 + 系列速览 |
+| `src/pages/series/index.astro` | 系列卡加锚点 id（首页系列卡跳转） |
 
 ## C. 纯魔改（不在官方文档，升级时优先保留）
 
@@ -34,6 +36,11 @@
 | `src/components/features/Preloader.astro` | 首访加载屏（萤火虫光环，sessionStorage 只播一次） |
 | `src/components/about/AboutHero.astro` | 关于页头像卡（呼吸光环 + 徽章 + 社交按钮） |
 | `src/components/about/AboutModules.astro` | 关于页三模块（进度 / 装备栏 / 时间线） |
+| `src/components/layout/FeaturedPost.astro` | 首页头条大卡（pinned 优先，无置顶则最新一篇） |
+| `src/components/layout/SeriesStrip.astro` | 首页系列速览卡 |
+| `src/components/controls/MobileTabBar.astro` | 移动端底部 Tab 栏 |
+| `src/components/features/Extras.astro` | 控制台彩蛋 / Konami 二进制雨 / 光标聚光 / 滚动渐显 / 文章滑动切换 |
+| `src/styles/polish.css` | 观感打磨层：颗粒、视差、标点、首字下沉、标题标记、引用/表格、进度环、代码块圆点等 |
 | `public/manifest.webmanifest` | PWA 清单 |
 | `public/pwa/icon-192.png`、`icon-512.png` | PWA 图标（由 favicon 生成） |
 | `public/sw.js` | Service Worker（导航网络优先，静态资源缓存优先） |

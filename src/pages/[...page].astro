@@ -1,7 +1,9 @@
 ---
 import type { GetStaticPaths } from "astro";
 import Pagination from "@/components/common/Pagination.astro";
+import FeaturedPost from "@/components/layout/FeaturedPost.astro";
 import PostPage from "@/components/layout/PostPage.astro";
+import SeriesStrip from "@/components/layout/SeriesStrip.astro";
 import { siteConfig } from "@/config";
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
@@ -28,7 +30,9 @@ const heading =
 ---
 
 <MainGridLayout heading={heading}>
+  {page.currentPage === 1 && <FeaturedPost />}
   <PostPage page={page} />
+  {page.currentPage === 1 && <SeriesStrip />}
   {
     page.total > page.size && (
       <Pagination

@@ -35,6 +35,13 @@ export function scrollFunction(): void {
 		progressBar.style.opacity = "1";
 		// 进度超过 5% 时亮出"读到这儿"的书签光点
 		document.body.classList.toggle("reading-in-progress", progress > 0.05);
+		// 回顶按钮外圈的进度环
+		const topBtn = document.getElementById("back-to-top-btn");
+		if (topBtn)
+			topBtn.style.setProperty(
+				"--read-progress",
+				String(Math.round(progress * 100)),
+			);
 	}
 
 	// 根据滚动位置动态更新侧边栏 sticky 间距

@@ -1,0 +1,190 @@
+---
+{/* 观感增强：控制台彩蛋 / Konami 二进制雨 / 光标聚光 / 滚动渐显 / 文章滑动切换 */}
+<div id="cursor-glow" aria-hidden="true"></div>
+
+<script is:inline>
+	(function () {
+		var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+		/* ── E3 控制台欢迎语 ── */
+		try {
+			if (!window.__consoleBanner) {
+				window.__consoleBanner = true;
+				console.log(
+					"%c OVERTHINKER ",
+					"background:#7c3aed;color:#fff;font-weight:700;padding:2px 6px;border-radius:4px",
+				);
+				console.log(
+					"%c 在字节之间，把「怎么做」追问成「为什么」\n%c https://reverser9n6h12.me",
+					"color:#a78bfa;font-size:12px",
+					"color:#888;font-size:11px",
+				);
+			}
+		} catch (e) {}
+
+		/* ── D4 光标聚光（仅精细指针） ── */
+		var glow = document.getElementById("cursor-glow");
+		if (glow && !reduce && window.matchMedia("(pointer: fine)").matches) {
+			if (!window.__glowInit) {
+				window.__glowInit = true;
+				var gx = 0,
+					gy = 0,
+					pending = false;
+				document.addEventListener(
+					"mousemove",
+					function (e) {
+						gx = e.clientX;
+						gy = e.clientY;
+						if (!glow.classList.contains("on")) glow.classList.add("on");
+						if (pending) return;
+						pending = true;
+						requestAnimationFrame(function () {
+							pending = false;
+							glow.style.transform =
+								"translate3d(" + gx + "px," + gy + "px,0)";
+						});
+					},
+					{ passive: true },
+				);
+			}
+		}
+
+		/* ── D1 滚动渐显 ── */
+		function initReveal() {
+			if (reduce) return;
+			var targets = document.querySelectorAll(
+				"main h2:not(.sr-only), .series-acc, .module-card, .custom-md img, .archive-item, .category-item",
+			);
+			if (!("IntersectionObserver" in window)) return;
+			var io = new IntersectionObserver(
+				function (entries) {
+					entries.forEach(function (en) {
+						if (en.isIntersecting) {
+							en.target.classList.add("revealed");
+							io.unobserve(en.target);
+						}
+					});
+				},
+				{ rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+			);
+			targets.forEach(function (el) {
+				if (el.classList.contains("onload-animation")) return;
+				if (el.closest("[data-no-reveal]")) return;
+				el.setAttribute("data-reveal", "");
+				io.observe(el);
+			});
+		}
+
+		/* ── F2 文章页左右滑动切换上一篇/下一篇 ── */
+		function initSwipe() {
+			if (!document.body.classList.contains("is-post-page")) return;
+			if (window.__swipeInit) return;
+			window.__swipeInit = true;
+
+			var sx = 0,
+				sy = 0,
+				st = 0;
+			document.addEventListener(
+				"touchstart",
+				function (e) {
+					if (e.touches.length !== 1) return;
+					sx = e.touches[0].clientX;
+					sy = e.touches[0].clientY;
+					st = Date.now();
+				},
+				{ passive: true },
+			);
+			document.addEventListener(
+				"touchend",
+				function (e) {
+					if (!e.changedTouches.length) return;
+					var dx = e.changedTouches[0].clientX - sx;
+					var dy = e.changedTouches[0].clientY - sy;
+					if (Date.now() - st > 700) return;
+					if (Math.abs(dx) < 90 || Math.abs(dy) > Math.abs(dx) * 0.66) return;
+
+					var links = [].slice
+						.call(document.querySelectorAll("a"))
+						.filter(function (a) {
+							return a.querySelector(".btn-card") && /\/posts\//.test(a.href);
+						});
+					if (links.length < 2) return;
+					var target = dx < 0 ? links[0] : links[1];
+					if (target && target.href) location.href = target.href;
+				},
+				{ passive: true },
+			);
+		}
+
+		/* ── E2 Konami 秘籍 → 二进制雨 8 秒 ── */
+		var seq = ["ArrowUp", "ArrowUp", "ArrowDown", "ArrowDown", "ArrowLeft", "ArrowRight", "ArrowLeft", "ArrowRight", "b", "a"];
+		var pos = 0;
+		document.addEventListener("keydown", function (e) {
+			var k = e.key;
+			if (k.toLowerCase() === seq[pos].toLowerCase() || k === seq[pos]) {
+				pos++;
+				if (pos === seq.length) {
+					pos = 0;
+					runMatrix();
+				}
+			} else {
+				pos = k === seq[0] ? 1 : 0;
+			}
+		});
+
+		function runMatrix() {
+			if (document.getElementById("mx-rain")) return;
+			var c = document.createElement("canvas");
+			c.id = "mx-rain";
+			c.style.cssText =
+				"position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:0;transition:opacity .4s";
+			document.body.appendChild(c);
+			var ctx = c.getContext("2d");
+			c.width = innerWidth;
+			c.height = innerHeight;
+			var cols = Math.floor(c.width / 16),
+				drops = [];
+			for (var i = 0; i < cols; i++) drops.push(Math.random() * -50);
+			var color = getComputedStyle(document.documentElement)
+				.getPropertyValue("--primary")
+				.trim() || "#a78bfa";
+			var t0 = performance.now(),
+				alive = true;
+			requestAnimationFrame(function loop(now) {
+				if (!alive) return;
+				ctx.fillStyle = "rgba(0,0,0,0.12)";
+				ctx.fillRect(0, 0, c.width, c.height);
+				ctx.font = "14px monospace";
+				ctx.fillStyle = color;
+				for (var j = 0; j < cols; j++) {
+					var ch = Math.random() > 0.5 ? "1" : "0";
+					ctx.fillText(ch, j * 16, drops[j] * 18);
+					if (drops[j] * 18 > c.height && Math.random() > 0.975) drops[j] = 0;
+					drops[j]++;
+				}
+				if (now - t0 > 8000) {
+					alive = false;
+					c.style.opacity = "0";
+					setTimeout(function () {
+						c.remove();
+					}, 450);
+					return;
+				}
+				requestAnimationFrame(loop);
+			});
+			requestAnimationFrame(function () {
+				c.style.opacity = "0.85";
+			});
+		}
+
+		if (!window.__extrasInit) {
+			window.__extrasInit = true;
+			document.addEventListener("swup:page:view", function () {
+				initReveal();
+				initSwipe();
+			});
+		}
+		initReveal();
+		initSwipe();
+	})();
+</script>

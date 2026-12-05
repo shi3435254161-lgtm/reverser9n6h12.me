@@ -1,0 +1,52 @@
+---
+import { Icon } from "astro-icon/components";
+import { getSeriesList } from "@/utils/content-utils";
+import { getPostUrlBySlug } from "@/utils/url-utils";
+
+const seriesList = await getSeriesList();
+const shown = seriesList.slice(0, 4);
+---
+
+{
+	shown.length > 0 && (
+		<div class="series-strip mt-4 onload-animation" data-no-reveal>
+			<div class="flex items-center justify-between mb-3 px-1">
+				<h2 class="text-lg font-bold text-(--text-1) flex items-center gap-2">
+					<Icon name="material-symbols:layers-rounded" class="text-(--primary)" />
+					系列
+				</h2>
+				<a
+					href="/series/"
+					class="text-sm text-(--text-3) hover:text-(--primary) transition-colors inline-flex items-center gap-0.5"
+				>
+					全部按系列读
+					<Icon name="material-symbols:chevron-right-rounded" />
+				</a>
+			</div>
+			<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+				{shown.map((s) => (
+					<a
+						href={`/series/#${encodeURIComponent(s.name)}`}
+						class="series-chip card-base p-4 flex items-center gap-3 group hover:-translate-y-0.5 transition-transform"
+					>
+						<span class="shrink-0 w-11 h-11 rounded-xl bg-(--primary)/10 flex items-center justify-center">
+							<Icon name="material-symbols:folder-rounded" class="text-(--primary) text-xl" />
+						</span>
+						<span class="flex-1 min-w-0">
+							<span class="block font-bold text-sm text-(--text-1) truncate group-hover:text-(--primary) transition-colors">
+								{s.name}
+							</span>
+							<span class="block text-xs text-(--text-3) mt-0.5">
+								{s.count} 篇
+							</span>
+						</span>
+						<Icon
+							name="material-symbols:arrow-forward-rounded"
+							class="text-(--text-3) group-hover:text-(--primary) group-hover:translate-x-0.5 transition-all"
+						/>
+					</a>
+				))}
+			</div>
+		</div>
+	)
+}
