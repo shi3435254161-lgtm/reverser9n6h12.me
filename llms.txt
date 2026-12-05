@@ -1,0 +1,30 @@
+﻿# OVERTHINKER
+> CTF二进制安全，移动端系统安全日常，时不时分享自己的笔记与文章，记录生活，向前进步
+
+## Key Pages
+- [主页](https://reverser9n6h12.me/)
+- [归档](https://reverser9n6h12.me/archive/)
+- [关于我](https://reverser9n6h12.me/about/)
+- [友链](https://reverser9n6h12.me/friends/): 这里是我的朋友们，欢迎互相访问交流
+
+## Recent Posts
+- [CET-6 速通 Day 3：26-6.2-阅读部分](https://reverser9n6h12.me/posts/cet-6%E9%80%9F%E9%80%9A%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95/day-26-62-1/)
+- [CET-6 速通 Day 2：26-6.1-听力&写译部分](https://reverser9n6h12.me/posts/cet-6%E9%80%9F%E9%80%9A%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95/day-26-61-2/)
+- [CET-6 速通 Day 1：26-6.1-阅读部分](https://reverser9n6h12.me/posts/cet-6%E9%80%9F%E9%80%9A%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95/day-26-61-1/)
+- [CET-6速通-在此之前](https://reverser9n6h12.me/posts/cet-6%E9%80%9F%E9%80%9A%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95/before-the-planing/)
+- [x86-64 汇编：open、read、write](https://reverser9n6h12.me/posts/pwn/linux/knowledge/readopenwrite/): 三个系统调用的寄存器约定与调用号：rax 放调用号，rdi/rsi/rdx 放参数，返回负 errno 即失败。
+- [进程启动时的栈：argc 与 argv](https://reverser9n6h12.me/posts/pwn/knowledge/argvargcenvp/): [rsp] 是 argc，[rsp+8] 是 argv[0]，[rsp+16] 是 argv[1]，每个条目都是 8 字节指针。
+- [Integer to String：手写 itoa](https://reverser9n6h12.me/posts/pwn/computing-101/number-as-string/interger-to-string/): 循环取余压栈、再逆序弹出写入缓冲区，注意 count 与空值边界，否则 harness 直接 -11 崩掉。
+- [Divide and Remainder：用 div 拆数字](https://reverser9n6h12.me/posts/pwn/computing-101/number-as-string/divide-and-remainder/): div 除的是 rdx:rax 拼成的 128 位，先清 rdx、除数必须放寄存器，商在 rax、余数在 rdx。
+- [Sum Them All：从栈上取 argc 与 argv](https://reverser9n6h12.me/posts/pwn/computing-101/number-as-string/sum-them-all/): 进程启动时 [rsp] 是 argc，[rsp+8] 起是 argv 指针表；字符串本体在别处，要再解引用一次。
+- [Two Digits：atoi 解析两位数字](https://reverser9n6h12.me/posts/pwn/computing-101/number-as-string/two-digits/): 先取字符减 0x30 得到数字，乘 10 后加上第二位，两次 atoi_digit 拼出整数。
+- [Swap Case：xor 0x20 翻转大小写](https://reverser9n6h12.me/posts/pwn/computing-101/assembly-assortment/swap-case/): or 只会变小写、and 只会变大写，只有 xor 0x20 是真正的翻转。原地遍历到 NUL 即可。
+- [Uppercase a String：and 0xDF 转大写](https://reverser9n6h12.me/posts/pwn/computing-101/assembly-assortment/uppercase-a-string/): 0x20 是大小写位，用 0xDF 掩码把它清掉；配合循环遍历到 NUL，整串小写转大写。
+- [movsx、movzx](https://reverser9n6h12.me/posts/pwn/computing-101/assembly-assortment/movsxmovzx/): MOVSX 用符号位扩展填充高位，MOVZX 用 0 填充，区别在于源操作数是否为负数。
+- [Using Your Own Frame：用栈帧做字符计数](https://reverser9n6h12.me/posts/pwn/computing-101/stack/using-your-own-frame/): 三段循环：清空 256 字节栈帧、把输入字节限制在 0~255、统计命中数。这题搓了将近一天。
+- [Stack：分配并清零栈帧](https://reverser9n6h12.me/posts/pwn/computing-101/stack/stack/): sub rsp 划出 256 字节，逐字节清零，再用 add rsp 把栈指针还回去，否则 ret 会跳飞。
+- [Saving Caller-Saved Registers：保存调用者寄存器](https://reverser9n6h12.me/posts/pwn/computing-101/control-flow/saving-caller-saved-registers/): 调用 clobber_function 前后压栈、弹栈，保住 rax 到 r11 的值，再让 flag_function 拿到正确参数。
+- [Writing Loops：手写循环求字符串长度](https://reverser9n6h12.me/posts/pwn/computing-101/control-flow/writing-loops/): 从 argv[1] 逐字节遍历到 NUL，累加计数，再以长度作为退出码。
+- [Loading From Memory：从内存地址取值](https://reverser9n6h12.me/posts/pwn/computing-101/memory/loading-from-memory/): 把地址 133700 里存的秘密数字读进 rdi，当作退出码交差。
+- [Building Executables：手搓可执行文件](https://reverser9n6h12.me/posts/pwn/computing-101/your-first-programme/building-executables/): 不用 gcc，直接用 as 汇编、ld 链接，把 .s 文件变成 CPU 真正能跑的 ELF。
+- [Exit Codes：用汇编设置退出码](https://reverser9n6h12.me/posts/pwn/computing-101/your-first-programme/exit-codes/): pwn.college 第一关。退出码移进 rdi，60 号系统调用号移进 rax，再 syscall，程序就以 42 退出。
