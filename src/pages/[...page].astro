@@ -10,6 +10,16 @@ import { i18n } from "@/i18n/translation";
 import MainGridLayout from "@/layouts/MainGridLayout.astro";
 import "@/styles/banner-home.css";
 import { getSortedPosts } from "@/utils/content-utils";
+import { getCollection } from "astro:content";
+
+// 与 FeaturedPost 相同规则：有置顶取置顶最新，否则取最新一篇
+const _live = (await getCollection("posts")).filter((p) => !p.data.draft);
+const _pinned = _live
+	.filter((p) => p.data.pinned)
+	.sort((a, b) => b.data.published.getTime() - a.data.published.getTime());
+const featuredSlug =
+	_pinned[0]?.id ||
+	_live.sort((a, b) => b.data.published.getTime() - a.data.published.getTime())[0]?.id;
 export const getStaticPaths = (async ({ paginate }) => {
 	const allBlogPosts = await getSortedPosts();
 	// 使用配置中的文章数量
@@ -31,7 +41,7 @@ const heading =
 
 <MainGridLayout heading={heading}>
   {page.currentPage === 1 && <FeaturedPost />}
-  <PostPage page={page} />
+  <PostPage page={page} excludeSlug={page.currentPage === 1 ? featuredSlug : undefined} />
   {page.currentPage === 1 && <SeriesStrip />}
   {
     page.total > page.size && (

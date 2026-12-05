@@ -361,3 +361,16 @@ figure.expressive-code.frame::before {
 		margin-bottom: 1rem;
 	}
 }
+
+/* ── 移动端抽屉：暗色下加深玻璃，保证文字对比 ── */
+html.dark .mobile-menu-glass {
+	background: rgba(16, 12, 22, 0.86) !important;
+}
+html.dark:not([data-wallpaper-mode="none"]) .mobile-menu-glass,
+html.dark body.wallpaper-transparent .mobile-menu-glass {
+	background: rgba(16, 12, 22, 0.82) !important;
+}
+html.dark .mobile-menu-item-label,
+html.dark .mobile-menu-title {
+	text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}

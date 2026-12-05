@@ -4,7 +4,11 @@ import { getPostUrlBySlug } from "@utils/url-utils";
 import PostCard from "@/components/layout/PostCard.astro";
 import { siteConfig } from "@/config";
 
-const { page } = Astro.props;
+const { page, excludeSlug } = Astro.props;
+// 首页头条卡会把同一篇文章再列一次，这里把它从列表里去掉
+const posts = excludeSlug
+	? page.data.filter((e: CollectionEntry<"posts">) => e.id !== excludeSlug)
+	: page.data;
 
 let delay = 0;
 const interval = 50;
@@ -39,7 +43,7 @@ const coverPositionClass =
   style={`--post-card-min-width: ${columnWidth}px;`}
 >
   {
-    page.data.map((entry: PostEntry, index: number) => (
+    posts.map((entry: PostEntry, index: number) => (
       <PostCard
         entry={entry}
         title={entry.data.title}
