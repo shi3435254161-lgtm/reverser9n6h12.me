@@ -14,6 +14,7 @@
 <style is:global>
   #preloader {
     position: fixed;
+    pointer-events: none; /* 纯视觉层，不能吃掉最早 2 秒内的点击 */
     inset: 0;
     z-index: 10000;
     display: flex;

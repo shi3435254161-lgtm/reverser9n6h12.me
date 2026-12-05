@@ -33,7 +33,7 @@
 
 | 文件 | 作用 |
 |---|---|
-| `src/components/features/Preloader.astro` | 首访加载屏（萤火虫光环，sessionStorage 只播一次） |
+| `src/components/features/Preloader.astro` | 首访加载屏（萤火虫光环，sessionStorage 只播一次）；`pointer-events:none` 不吃早期点击 |
 | `src/components/about/AboutHero.astro` | 关于页头像卡（呼吸光环 + 徽章 + 社交按钮） |
 | `src/components/about/AboutModules.astro` | 关于页三模块（进度 / 装备栏 / 时间线） |
 | `src/components/layout/FeaturedPost.astro` | 首页头条大卡（pinned 优先，无置顶则最新一篇） |
