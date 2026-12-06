@@ -23,12 +23,11 @@ export const friendsPageConfig: FriendsPageConfig = {
 // 友链配置
 export const friendsConfig: FriendLink[] = [
 	{
-		title: "Le7",
-		imgurl:
-			"/img/icon/Le7.jpg",
-		desc: "大佬一枚",
-		siteurl: "https://pwnle.cn/",
-		tags: ["Friend"],
+		title: "pwn.college",
+		imgurl: "https://pwn.college/favicon.ico",
+		desc: "亚利桑那州立大学的开源 pwn 教学平台，dojo 制关卡",
+		siteurl: "https://pwn.college/",
+		tags: ["Learning"],
 		weight: 10, // 权重，数字越大排序越靠前
 		enabled: true, // 是否启用
 	},

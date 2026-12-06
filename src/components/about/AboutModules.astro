@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import { aboutConfig } from "@/config/aboutConfig";
 ---
 
 {/* ================================================================
@@ -16,11 +17,7 @@ import { Icon } from "astro-icon/components";
       正在攻克
     </h3>
     <div class="space-y-4">
-      {[
-        { name: "CET-6 速通", progress: 45, note: "12 月考试冲刺" },
-        { name: "pwn.college Computing 101", progress: 60, note: "14 / 23 关" },
-        { name: "安卓逆向 & 混淆对抗", progress: 30, note: "长期战线" },
-      ].map((item) => (
+      {aboutConfig.progress.map((item) => (
         <div>
           <div class="flex justify-between text-sm mb-1.5">
             <span class="font-medium text-(--text-1)">{item.name}</span>
@@ -48,14 +45,7 @@ import { Icon } from "astro-icon/components";
       装备栏
     </h3>
     <div class="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
-      {[
-        { cat: "逆向三件套", items: "IDA · Ghidra · x64dbg" },
-        { cat: "移动端", items: "JADX · Frida · Objection" },
-        { cat: "调试利器", items: "gdb · gdb-multiarch" },
-        { cat: "脚本", items: "Python · Bash · JS" },
-        { cat: "CTF 平台", items: "pwn.college · HackTheBox" },
-        { cat: "写作", items: "Obsidian · Markdown" },
-      ].map((row) => (
+      {aboutConfig.equip.map((row) => (
         <div class="equip-row flex flex-col">
           <span class="text-xs text-(--text-3)">{row.cat}</span>
           <span class="font-medium text-(--text-2)">{row.items}</span>
@@ -75,12 +65,7 @@ import { Icon } from "astro-icon/components";
   </h3>
   <div class="timeline relative pl-6">
     <div class="timeline-line absolute left-[9px] top-2 bottom-2 w-0.5 bg-(--line-divider)"></div>
-    {[
-      { date: "2026-12", title: "博客换装 Firefly → 紫色主题 + 霞鹜文楷", icon: "material-symbols:palette" },
-      { date: "2026-11", title: "系统性刷 pwn.college，开 Computing 101 系列", icon: "material-symbols:bug-report" },
-      { date: "2026-10", title: "CET-4 通过 → 直接报名 CET-6 速通计划", icon: "material-symbols:school" },
-      { date: "2026-09", title: "博客上线，开始沉淀逆向笔记", icon: "material-symbols:rocket-launch" },
-    ].map((node) => (
+    {aboutConfig.timeline.map((node) => (
       <div class="timeline-node relative pb-4 last:pb-0">
         <div class="node-dot absolute -left-6 top-1 w-4 h-4 rounded-full bg-(--primary) ring-4 ring-(--card-bg) flex items-center justify-center">
           <div class="w-1.5 h-1.5 rounded-full bg-white/90"></div>

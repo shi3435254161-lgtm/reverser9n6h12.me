@@ -1,7 +1,15 @@
 ---
 import { Icon } from "astro-icon/components";
+import { aboutConfig } from "@/config/aboutConfig";
 import { profileConfig } from "@/config/profileConfig";
-import { siteConfig } from "@/config/siteConfig";
+import { loadLocalImage } from "@/utils/schema-image";
+
+// 头像解析：public/远程直接用；src 内相对路径（如 assets/images/avatar.jpg）
+// 交给主题的图片表解析成构建后的真实 URL，避免 404 变成 alt 文字。
+const avatar = profileConfig.avatar;
+const avatarIsDirect = /^(https?:|\/\/|data:|\/)/.test(avatar);
+const avatarMeta = avatarIsDirect ? null : await loadLocalImage(avatar, "");
+const avatarSrc = avatarIsDirect ? avatar : (avatarMeta?.src ?? "/img/avatar.webp");
 ---
 
 {/* ================================================================
@@ -17,7 +25,7 @@ import { siteConfig } from "@/config/siteConfig";
       <div class="relative shrink-0 group">
         <div class="avatar-ring absolute -inset-2 rounded-full animate-pulse-slow" style="background: conic-gradient(from 180deg, oklch(0.7 0.14 var(--hue) / 0.5), transparent 40%, oklch(0.8 0.12 var(--hue) / 0.4));"></div>
         <img
-          src={profileConfig.avatar.startsWith("assets/") ? "/" + profileConfig.avatar : profileConfig.avatar}
+          src={avatarSrc}
           alt={profileConfig.name}
           class="relative w-28 h-28 rounded-full object-cover ring-4 ring-white/60 dark:ring-white/10 shadow-xl"
           loading="eager"
@@ -30,12 +38,7 @@ import { siteConfig } from "@/config/siteConfig";
 
         {/* 身份徽章 */}
         <div class="flex flex-wrap gap-2 justify-center sm:justify-start">
-          {[
-            { icon: "material-symbols:terminal", label: "CTF / 逆向" },
-            { icon: "material-symbols:android", label: "移动安全" },
-            { icon: "material-symbols:psychology", label: "AI 安全" },
-            { icon: "material-symbols:school", label: "终身学习者" },
-          ].map((badge) => (
+          {aboutConfig.badges.map((badge) => (
             <span class="badge-chip inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border border-(--line-divider) bg-black/[0.03] dark:bg-white/[0.06] text-(--text-2)">
               <Icon name={badge.icon} class="text-(--primary) text-sm" />
               {badge.label}

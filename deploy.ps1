@@ -1,32 +1,33 @@
-# 一键发布：提交源码并推送 source 分支
-# GitHub Actions 自动构建（字体子集 / 图片优化 / Pagefind / preload）并发布到 GitHub Pages
-# 用法：在 K:\Blog 下执行  .\deploy.ps1  [-Message "post: 标题"]
+# Publish helper: commit source and push (GitHub Actions builds & deploys).
+# Usage (in PowerShell, from K:\Blog):  .\deploy.ps1  -Message "post: title"
+# Keep this file ASCII-only: PowerShell 5.1 reads UTF-8 without BOM as ANSI,
+# and non-ASCII text here breaks parsing on Chinese Windows.
 param(
     [string]$Message = ""
 )
 
-$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
 if (-not $Message) {
-    $Message = 'post: ' + (Get-Date -Format 'yyyy-MM-dd HH:mm')
+    $Message = "post: " + (Get-Date -Format "yyyy-MM-dd HH:mm")
 }
 
-Write-Host '[1/3] 检查改动…'
+Write-Host "[1/3] Staging changes..."
 git add -A
-$dirty = (git status --porcelain)
+$dirty = git status --porcelain
 if (-not $dirty) {
-    Write-Host '没有改动，跳过。'
-    return
+    Write-Host "Nothing to commit. Working tree is clean."
+    exit 0
 }
 
-Write-Host '[2/3] 提交…'
+Write-Host "[2/3] Committing: $Message"
 git commit -q -m $Message
 
-Write-Host '[3/3] 推送 source（触发 Actions 构建发布）…'
+Write-Host "[3/3] Pushing to source branch (triggers Actions)..."
 git push origin source
-if ($LASTEXITCODE -ne 0) { throw '推送失败：检查网络或 SSH key' }
+if ($LASTEXITCODE -ne 0) { throw "Push failed: check network or SSH key." }
 
-Write-Host ''
-Write-Host '已推送。GitHub Actions 约 1-2 分钟后完成构建并更新线上。'
-Write-Host '进度：https://github.com/shi3435254161-lgtm/reverser9n6h12.me/actions'
+Write-Host ""
+Write-Host "Done. GitHub Actions needs about 1-2 minutes to build and publish."
+Write-Host "Progress: https://github.com/shi3435254161-lgtm/reverser9n6h12.me/actions"
