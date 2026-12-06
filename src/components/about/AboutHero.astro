@@ -13,33 +13,77 @@ const avatarSrc = avatarIsDirect ? avatar : (avatarMeta?.src ?? "/img/avatar.web
 ---
 
 {/* ================================================================
-    关于页头图卡：头像 + 身份徽章 + 社交链接（升级版）
+    关于页头图卡：赛博星图穹顶 + 头像双环光晕 + INFJ 徽记 + 身份徽章 + 社交链接
     ================================================================ */}
 <div class="about-hero card-base overflow-hidden relative mb-4">
-  {/* 顶部渐变装饰条 */}
-  <div class="hero-banner absolute top-0 left-0 right-0 h-20 opacity-90 pointer-events-none" style="background: linear-gradient(120deg, oklch(0.6 0.15 var(--hue) / 0.35), oklch(0.8 0.12 var(--hue) / 0.2) 60%, transparent);"></div>
+  {/* 顶部赛博星云 SVG 视觉横幅 */}
+  <div class="hero-banner absolute top-0 left-0 right-0 h-32 overflow-hidden pointer-events-none" aria-hidden="true">
+    <div
+      class="absolute inset-0"
+      style="background: linear-gradient(125deg, oklch(0.62 0.17 var(--hue) / 0.28), oklch(0.74 0.14 calc(var(--hue) + 32) / 0.14) 55%, transparent 90%);"
+    ></div>
+    <svg class="hero-wave-svg w-full h-full opacity-65 dark:opacity-75" viewBox="0 0 900 140" preserveAspectRatio="none" fill="none">
+      <defs>
+        <linearGradient id="ah-wave-g1" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="oklch(0.72 0.19 var(--hue))" stop-opacity="0.1" />
+          <stop offset="50%" stop-color="oklch(0.75 0.21 calc(var(--hue) + 28))" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="oklch(0.7 0.16 calc(var(--hue) - 20))" stop-opacity="0.08" />
+        </linearGradient>
+      </defs>
+      <!-- 星座连线 -->
+      <path d="M560 28 L618 52 L674 30 L740 62 L812 24 L864 46" stroke="url(#ah-wave-g1)" stroke-width="1.1" stroke-dasharray="3 4" />
+      <circle cx="560" cy="28" r="2.2" fill="oklch(0.8 0.18 var(--hue))" opacity="0.7" />
+      <circle cx="618" cy="52" r="2.8" fill="oklch(0.76 0.2 calc(var(--hue) + 24))" opacity="0.85" />
+      <circle cx="674" cy="30" r="2" fill="oklch(0.84 0.15 var(--hue))" opacity="0.75" />
+      <circle cx="740" cy="62" r="3" fill="oklch(0.78 0.2 var(--hue))" opacity="0.9" />
+      <circle cx="812" cy="24" r="2.4" fill="oklch(0.82 0.17 calc(var(--hue) + 30))" opacity="0.8" />
+      <circle cx="864" cy="46" r="2" fill="oklch(0.76 0.16 var(--hue))" opacity="0.6" />
+      <!-- 流畅信号波形 -->
+      <path
+        class="hero-wave-line"
+        d="M0 98 C160 66, 280 124, 460 88 C620 56, 740 112, 900 72"
+        stroke="url(#ah-wave-g1)"
+        stroke-width="1.6"
+      />
+      <path
+        d="M0 114 C190 88, 350 132, 540 98 C700 70, 790 118, 900 92"
+        stroke="url(#ah-wave-g1)"
+        stroke-width="1"
+        stroke-opacity="0.6"
+      />
+    </svg>
+  </div>
 
-  <div class="relative px-6 sm:px-9 pt-8 pb-6">
+  <div class="relative px-6 sm:px-9 pt-9 pb-6">
     <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6">
-      {/* 头像：呼吸光环 */}
+      {/* 头像：双层星环 + 呼吸光晕 */}
       <div class="relative shrink-0 group">
-        <div class="avatar-ring absolute -inset-2 rounded-full animate-pulse-slow" style="background: conic-gradient(from 180deg, oklch(0.7 0.14 var(--hue) / 0.5), transparent 40%, oklch(0.8 0.12 var(--hue) / 0.4));"></div>
+        <div class="avatar-orbit absolute -inset-3 rounded-full pointer-events-none" aria-hidden="true"></div>
+        <div class="avatar-ring absolute -inset-2 rounded-full animate-pulse-slow" style="background: conic-gradient(from 180deg, oklch(0.7 0.16 var(--hue) / 0.55), transparent 40%, oklch(0.8 0.14 calc(var(--hue) + 30) / 0.45));"></div>
         <img
           src={avatarSrc}
           alt={profileConfig.name}
-          class="relative w-28 h-28 rounded-full object-cover ring-4 ring-white/60 dark:ring-white/10 shadow-xl"
+          class="relative w-28 h-28 rounded-full object-cover ring-4 ring-white/70 dark:ring-white/10 shadow-xl transition-transform duration-500 group-hover:scale-[1.03]"
           loading="eager"
         />
       </div>
 
       <div class="flex-1 text-center sm:text-left min-w-0">
-        <h1 class="text-3xl font-bold mb-1 text-(--text-1)">{profileConfig.name}</h1>
-        <p class="text-(--text-2) italic mb-3">{profileConfig.bio}</p>
+        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 mb-1.5">
+          <h1 class="text-3xl font-bold text-(--text-1)">{profileConfig.name}</h1>
+          {aboutConfig.personality && (
+            <span class="hero-mbti-pill inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-mono font-semibold border border-(--primary)/30 bg-(--primary)/10 text-(--primary)">
+              <span class="w-1.5 h-1.5 rounded-full bg-(--primary) animate-ping-dot"></span>
+              {aboutConfig.personality.mbti}
+            </span>
+          )}
+        </div>
+        <p class="text-(--text-2) italic mb-3.5">{profileConfig.bio}</p>
 
         {/* 身份徽章 */}
         <div class="flex flex-wrap gap-2 justify-center sm:justify-start">
           {aboutConfig.badges.map((badge) => (
-            <span class="badge-chip inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border border-(--line-divider) bg-black/[0.03] dark:bg-white/[0.06] text-(--text-2)">
+            <span class="badge-chip inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border border-(--line-divider) bg-black/[0.03] dark:bg-white/[0.06] text-(--text-2) hover:border-(--primary)/45 hover:text-(--primary) hover:-translate-y-0.5 transition-all duration-300">
               <Icon name={badge.icon} class="text-(--primary) text-sm" />
               {badge.label}
             </span>
@@ -53,7 +97,7 @@ const avatarSrc = avatarIsDirect ? avatar : (avatarMeta?.src ?? "/img/avatar.web
               href={link.url}
               target={link.url.startsWith("http") ? "_blank" : undefined}
               rel={link.url.startsWith("http") ? "noopener noreferrer" : undefined}
-              class="social-btn inline-flex items-center justify-center w-10 h-10 rounded-xl border border-(--line-divider) text-(--text-2) hover:text-(--primary) hover:border-(--primary)/50 hover:-translate-y-0.5 transition-all duration-300"
+              class="social-btn inline-flex items-center justify-center w-10 h-10 rounded-xl border border-(--line-divider) text-(--text-2) hover:text-(--primary) hover:border-(--primary)/50 hover:-translate-y-0.5 hover:shadow-[0_6px_18px_-6px_var(--primary)] transition-all duration-300"
               title={link.name}
               aria-label={link.name}
             >
@@ -67,14 +111,28 @@ const avatarSrc = avatarIsDirect ? avatar : (avatarMeta?.src ?? "/img/avatar.web
 </div>
 
 <style>
+  .avatar-orbit {
+    border: 1px dashed oklch(0.72 0.16 var(--hue) / 0.45);
+    animation: about-orbit-spin 18s linear infinite;
+  }
   .animate-pulse-slow {
     animation: about-ring-pulse 4s ease-in-out infinite;
+  }
+  .animate-ping-dot {
+    animation: about-dot-pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes about-orbit-spin {
+    to { transform: rotate(360deg); }
   }
   @keyframes about-ring-pulse {
     0%, 100% { opacity: 0.5; transform: scale(1); filter: blur(6px); }
     50% { opacity: 1; transform: scale(1.06); filter: blur(10px); }
   }
+  @keyframes about-dot-pulse {
+    0%, 100% { opacity: 0.65; transform: scale(0.95); }
+    50% { opacity: 1; transform: scale(1.3); }
+  }
   @media (prefers-reduced-motion: reduce) {
-    .animate-pulse-slow { animation: none; }
+    .avatar-orbit, .animate-pulse-slow, .animate-ping-dot { animation: none; }
   }
 </style>

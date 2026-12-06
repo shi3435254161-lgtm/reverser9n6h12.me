@@ -1,12 +1,14 @@
 ---
-// 观感增强：控制台彩蛋 / Konami 二进制雨 / 光标聚光 / 滚动渐显 / 文章滑动切换
+// 观感增强：自定义赛博光标环+点击波纹 / 光标聚光 / 滚动交错渐显 / 控制台彩蛋 / Konami 二进制雨 / 文章滑动切换
 ---
 
 <div id="cursor-glow" aria-hidden="true"></div>
+<div id="cursor-ring" aria-hidden="true"><span class="cursor-ring-core"></span></div>
 
 <script is:inline>
 	(function () {
 		var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+		var isFine = window.matchMedia("(pointer: fine)").matches;
 
 		/* ── E3 控制台欢迎语 ── */
 		try {
@@ -24,56 +26,158 @@
 			}
 		} catch (e) {}
 
-		/* ── D4 光标聚光（仅精细指针） ── */
+		/* ── D4 自定义图标光标 + 跟随星环 + 点击波纹（仅精细指针） ── */
+		if (isFine && !reduce) {
+			document.documentElement.classList.add("custom-cursor");
+		}
 		var glow = document.getElementById("cursor-glow");
-		if (glow && !reduce && window.matchMedia("(pointer: fine)").matches) {
-			if (!window.__glowInit) {
-				window.__glowInit = true;
-				var gx = 0,
-					gy = 0,
-					pending = false;
-				document.addEventListener(
-					"mousemove",
-					function (e) {
-						gx = e.clientX;
-						gy = e.clientY;
-						if (!glow.classList.contains("on")) glow.classList.add("on");
-						if (pending) return;
-						pending = true;
-						requestAnimationFrame(function () {
-							pending = false;
-							glow.style.transform =
-								"translate3d(" + gx + "px," + gy + "px,0)";
-						});
-					},
-					{ passive: true },
-				);
+		var ring = document.getElementById("cursor-ring");
+		if (isFine && !reduce && !window.__cursorFxInit) {
+			window.__cursorFxInit = true;
+			var mx = -200,
+				my = -200,
+				rx = -200,
+				ry = -200,
+				active = false,
+				rafRunning = false;
+
+			var INTERACTIVE_SEL =
+				'a, button, [role="button"], summary, .btn-card, .btn-regular, .btn-plain, .social-btn, .badge-chip, .module-card, .radar-axis-chip';
+			var TEXT_SEL =
+				'input:not([type="button"]):not([type="submit"]), textarea, [contenteditable="true"], code, pre';
+
+			function tickCursor() {
+				rx += (mx - rx) * 0.24;
+				ry += (my - ry) * 0.24;
+				if (glow) {
+					glow.style.transform = "translate3d(" + mx + "px," + my + "px,0)";
+				}
+				if (ring) {
+					ring.style.transform = "translate3d(" + rx.toFixed(1) + "px," + ry.toFixed(1) + "px,0)";
+				}
+				if (Math.abs(mx - rx) > 0.3 || Math.abs(my - ry) > 0.3) {
+					requestAnimationFrame(tickCursor);
+				} else {
+					rafRunning = false;
+				}
 			}
+
+			document.addEventListener(
+				"mousemove",
+				function (e) {
+					mx = e.clientX;
+					my = e.clientY;
+					if (!active) {
+						rx = mx;
+						ry = my;
+						active = true;
+					}
+					if (glow && !glow.classList.contains("on")) glow.classList.add("on");
+					if (ring && !ring.classList.contains("on")) ring.classList.add("on");
+
+					var target = e.target;
+					if (ring && target && target.closest) {
+						ring.classList.toggle("is-hover", !!target.closest(INTERACTIVE_SEL));
+						ring.classList.toggle("is-text", !target.closest(INTERACTIVE_SEL) && !!target.closest(TEXT_SEL));
+					}
+
+					if (!rafRunning) {
+						rafRunning = true;
+						requestAnimationFrame(tickCursor);
+					}
+				},
+				{ passive: true },
+			);
+
+			document.addEventListener(
+				"mouseleave",
+				function () {
+					if (glow) glow.classList.remove("on");
+					if (ring) ring.classList.remove("on", "is-hover", "is-down");
+				},
+				{ passive: true },
+			);
+
+			document.addEventListener(
+				"pointerdown",
+				function (e) {
+					if (e.pointerType && e.pointerType !== "mouse") return;
+					if (ring) ring.classList.add("is-down");
+					var ripple = document.createElement("span");
+					ripple.className = "cursor-ripple";
+					ripple.style.left = e.clientX + "px";
+					ripple.style.top = e.clientY + "px";
+					document.body.appendChild(ripple);
+					setTimeout(function () {
+						ripple.remove();
+					}, 540);
+				},
+				{ passive: true },
+			);
+
+			document.addEventListener(
+				"pointerup",
+				function () {
+					if (ring) ring.classList.remove("is-down");
+				},
+				{ passive: true },
+			);
 		}
 
-		/* ── D1 滚动渐显 ── */
+		/* ── D1 滚动交错渐显 + 进度条动态填充 ── */
 		function initReveal() {
+			var bars = document.querySelectorAll("[data-progress-target]");
+			bars.forEach(function (bar) {
+				if (reduce) {
+					bar.style.width = bar.getAttribute("data-progress-target") || "0%";
+				}
+			});
 			if (reduce) return;
 			var targets = document.querySelectorAll(
-				"main h2:not(.sr-only), .series-acc, .module-card, .custom-md img, .archive-item, .category-item",
+				"main h2:not(.sr-only), .series-acc, .module-card, .custom-md img, .archive-item, .category-item, .post-list-item",
 			);
-			if (!("IntersectionObserver" in window)) return;
+			if (!("IntersectionObserver" in window)) {
+				bars.forEach(function (bar) {
+					bar.style.width = bar.getAttribute("data-progress-target") || "0%";
+				});
+				return;
+			}
 			var io = new IntersectionObserver(
 				function (entries) {
+					var batchIndex = 0;
 					entries.forEach(function (en) {
-						if (en.isIntersecting) {
-							en.target.classList.add("revealed");
-							io.unobserve(en.target);
+						if (!en.isIntersecting) return;
+						var delay = Math.min(batchIndex * 45, 220);
+						batchIndex++;
+						en.target.style.transitionDelay = delay + "ms";
+						en.target.classList.add("revealed");
+						en.target.querySelectorAll("[data-progress-target]").forEach(function (bar) {
+							requestAnimationFrame(function () {
+								bar.style.width = bar.getAttribute("data-progress-target") || "0%";
+							});
+						});
+						if (en.target.hasAttribute("data-progress-target")) {
+							requestAnimationFrame(function () {
+								en.target.style.width = en.target.getAttribute("data-progress-target") || "0%";
+							});
 						}
+						io.unobserve(en.target);
 					});
 				},
-				{ rootMargin: "0px 0px -8% 0px", threshold: 0.08 },
+				{ rootMargin: "0px 0px -6% 0px", threshold: 0.06 },
 			);
 			targets.forEach(function (el) {
 				if (el.classList.contains("onload-animation")) return;
 				if (el.closest("[data-no-reveal]")) return;
-				el.setAttribute("data-reveal", "");
-				io.observe(el);
+				if (!el.hasAttribute("data-reveal")) {
+					el.setAttribute("data-reveal", "");
+					io.observe(el);
+				}
+			});
+			bars.forEach(function (bar) {
+				if (!bar.closest("[data-reveal]")) {
+					io.observe(bar);
+				}
 			});
 		}
 

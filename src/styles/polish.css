@@ -261,6 +261,26 @@ html.is-animating .transition-main {
 	#cursor-glow.on {
 		opacity: 1;
 	}
+	html.custom-cursor,
+	html.custom-cursor body {
+		cursor: url("/img/cursor/default.svg") 3 2, auto;
+	}
+	html.custom-cursor a,
+	html.custom-cursor button,
+	html.custom-cursor [role="button"],
+	html.custom-cursor summary,
+	html.custom-cursor .btn-card,
+	html.custom-cursor .btn-regular,
+	html.custom-cursor .btn-plain,
+	html.custom-cursor .social-btn,
+	html.custom-cursor .radar-axis-chip {
+		cursor: url("/img/cursor/pointer.svg") 14 14, pointer;
+	}
+	html.custom-cursor input:not([type="button"]):not([type="submit"]),
+	html.custom-cursor textarea,
+	html.custom-cursor [contenteditable="true"] {
+		cursor: url("/img/cursor/text.svg") 12 12, text;
+	}
 }
 html.dark #cursor-glow {
 	background: radial-gradient(
@@ -268,6 +288,181 @@ html.dark #cursor-glow {
 		color-mix(in oklch, var(--primary) 16%, transparent),
 		transparent 62%
 	);
+}
+
+/* ── 自定义赛博跟随星环 & 点击波纹 ── */
+#cursor-ring {
+	position: fixed;
+	left: 0;
+	top: 0;
+	width: 34px;
+	height: 34px;
+	margin: -17px 0 0 -17px;
+	border-radius: 50%;
+	border: 1.5px solid color-mix(in oklch, var(--primary) 55%, transparent);
+	background: color-mix(in oklch, var(--primary) 4%, transparent);
+	pointer-events: none;
+	z-index: 9998;
+	opacity: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	transition:
+		opacity 0.25s ease,
+		width 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+		height 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+		margin 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+		border-color 0.22s ease,
+		background 0.22s ease;
+	will-change: transform;
+}
+#cursor-ring .cursor-ring-core {
+	width: 4px;
+	height: 4px;
+	border-radius: 50%;
+	background: var(--primary);
+	opacity: 0.55;
+	transition: transform 0.2s ease, opacity 0.2s ease;
+}
+@media (pointer: fine) {
+	#cursor-ring.on {
+		opacity: 1;
+	}
+}
+@media (pointer: coarse) {
+	#cursor-ring {
+		display: none;
+	}
+}
+#cursor-ring.is-hover {
+	width: 46px;
+	height: 46px;
+	margin: -23px 0 0 -23px;
+	border-color: color-mix(in oklch, var(--primary) 82%, transparent);
+	background: color-mix(in oklch, var(--primary) 10%, transparent);
+}
+#cursor-ring.is-hover .cursor-ring-core {
+	transform: scale(1.6);
+	opacity: 0.9;
+}
+#cursor-ring.is-text {
+	width: 18px;
+	height: 30px;
+	margin: -15px 0 0 -9px;
+	border-radius: 8px;
+	border-color: color-mix(in oklch, var(--primary) 42%, transparent);
+}
+#cursor-ring.is-down {
+	width: 24px;
+	height: 24px;
+	margin: -12px 0 0 -12px;
+	border-color: var(--primary);
+}
+.cursor-ripple {
+	position: fixed;
+	width: 12px;
+	height: 12px;
+	margin: -6px 0 0 -6px;
+	border-radius: 50%;
+	border: 1.5px solid color-mix(in oklch, var(--primary) 80%, transparent);
+	pointer-events: none;
+	z-index: 9997;
+	animation: cursor-burst 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes cursor-burst {
+	0% {
+		transform: scale(0.6);
+		opacity: 0.85;
+	}
+	100% {
+		transform: scale(3.6);
+		opacity: 0;
+	}
+}
+
+/* ── D2 渐进懒加载：LQIP Shimmer 骨架 + Blur-Up 显影 ── */
+.lqip-placeholder {
+	overflow: hidden;
+}
+.lqip-placeholder::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(
+		110deg,
+		transparent 25%,
+		rgba(255, 255, 255, 0.28) 48%,
+		transparent 72%
+	);
+	transform: translateX(-100%);
+	animation: lqip-shimmer 1.6s ease-in-out infinite;
+}
+html.dark .lqip-placeholder::after {
+	background: linear-gradient(
+		110deg,
+		transparent 25%,
+		rgba(255, 255, 255, 0.1) 48%,
+		transparent 72%
+	);
+}
+.lqip-placeholder.loaded::after {
+	animation: none;
+	opacity: 0;
+}
+@keyframes lqip-shimmer {
+	to {
+		transform: translateX(100%);
+	}
+}
+
+img[data-img-state="loading"] {
+	filter: blur(8px);
+	transform: scale(1.018);
+}
+.custom-md img[data-img-state="loading"] {
+	opacity: 0.22;
+	transition:
+		opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+		filter 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+		transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+img[data-img-state="loaded"] {
+	filter: blur(0);
+	transform: scale(1);
+}
+.custom-md img[data-img-state="loaded"] {
+	opacity: 1;
+	transition:
+		opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+		filter 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+		transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.custom-md figure.img-loading {
+	position: relative;
+	border-radius: 0.75rem;
+	background: linear-gradient(
+		100deg,
+		color-mix(in oklch, var(--primary) 6%, transparent) 25%,
+		color-mix(in oklch, var(--primary) 13%, transparent) 50%,
+		color-mix(in oklch, var(--primary) 6%, transparent) 75%
+	);
+	background-size: 200% 100%;
+	animation: md-skeleton 1.5s linear infinite;
+}
+@keyframes md-skeleton {
+	0% { background-position: 200% 0; }
+	100% { background-position: -200% 0; }
+}
+
+/* ── 关于页模块卡片微光泽 ── */
+.module-card {
+	transition:
+		transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+		border-color 0.32s ease,
+		box-shadow 0.32s ease;
+}
+.module-card:hover {
+	border-color: color-mix(in oklch, var(--primary) 28%, transparent);
 }
 
 /* ── D1 滚动渐显 ── */
@@ -336,8 +531,19 @@ figure.expressive-code.frame::before {
 		opacity: 1;
 		transform: none;
 	}
-	#cursor-glow {
+	#cursor-glow,
+	#cursor-ring,
+	.cursor-ripple {
 		display: none;
+	}
+	.lqip-placeholder::after,
+	.custom-md figure.img-loading {
+		animation: none;
+	}
+	img[data-img-state="loading"] {
+		filter: none;
+		transform: none;
+		opacity: 1;
 	}
 }
 

@@ -1,42 +1,303 @@
 ---
 import { Icon } from "astro-icon/components";
 import { aboutConfig } from "@/config/aboutConfig";
+
+const p = aboutConfig.personality;
+const radarAxes = aboutConfig.radar ?? [];
+const axisCount = radarAxes.length || 6;
+const cx = 160;
+const cy = 136;
+const maxR = 82;
+
+const polar = (idx: number, ratio: number) => {
+	const angle = -Math.PI / 2 + (idx * 2 * Math.PI) / axisCount;
+	return {
+		x: +(cx + maxR * ratio * Math.cos(angle)).toFixed(1),
+		y: +(cy + maxR * ratio * Math.sin(angle)).toFixed(1),
+	};
+};
+
+const rings = [0.25, 0.5, 0.75, 1].map((r) =>
+	radarAxes.map((_, idx) => {
+		const pt = polar(idx, r);
+		return `${pt.x},${pt.y}`;
+	}).join(" "),
+);
+
+const spokes = radarAxes.map((_, idx) => polar(idx, 1));
+const labelPts = radarAxes.map((_, idx) => polar(idx, 1.24));
+const dataPts = radarAxes.map((ax, idx) => polar(idx, Math.max(0.1, Math.min(1, ax.value / 100))));
+const dataPolygon = dataPts.map((pt) => `${pt.x},${pt.y}`).join(" ");
 ---
 
 {/* ================================================================
-    关于页小模块：当前在学什么（进度条）+ 装备栏 + 时间线
+    模块 0：博主视角 · INFJ 人格档案卡（定制星座星徽 + 四维倾向条）
+    ================================================================ */}
+{p && (
+  <div class="module-card card-base p-5 sm:p-6 mb-4 overflow-hidden relative about-personality-card">
+    <div
+      class="absolute -right-16 -top-16 w-56 h-56 rounded-full pointer-events-none opacity-45 dark:opacity-30 blur-2xl"
+      style="background: radial-gradient(circle, oklch(0.72 0.2 var(--hue) / 0.35), transparent 70%);"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6 items-center">
+      {/* 左侧：INFJ Advocate 定制 SVG 星徽 */}
+      <div class="flex flex-col items-center text-center">
+        <div class="relative w-36 h-36 flex items-center justify-center">
+          <svg class="infj-emblem w-full h-full overflow-visible" viewBox="0 0 160 160" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="infj-g" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="oklch(0.78 0.19 var(--hue))" />
+                <stop offset="55%" stop-color="oklch(0.7 0.22 calc(var(--hue) + 30))" />
+                <stop offset="100%" stop-color="oklch(0.82 0.15 calc(var(--hue) - 24))" />
+              </linearGradient>
+            </defs>
+            {/* 慢速旋转外轨 */}
+            <g class="infj-orbit">
+              <circle cx="80" cy="80" r="70" stroke="url(#infj-g)" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="4 6" />
+              <circle cx="80" cy="10" r="2.6" fill="oklch(0.8 0.2 var(--hue))" />
+              <circle cx="141" cy="115" r="2.2" fill="oklch(0.76 0.18 calc(var(--hue) + 30))" />
+              <circle cx="19" cy="115" r="2.2" fill="oklch(0.78 0.16 calc(var(--hue) - 20))" />
+            </g>
+            {/* 提倡者拱门 & 六边形棱镜 */}
+            <polygon
+              points="80,26 127,53 127,107 80,134 33,107 33,53"
+              stroke="url(#infj-g)"
+              stroke-opacity="0.35"
+              stroke-width="1.2"
+            />
+            <path
+              d="M52 108 V72 C52 51, 108 51, 108 72 V108 Z"
+              fill="oklch(0.72 0.18 var(--hue) / 0.1)"
+              stroke="url(#infj-g)"
+              stroke-width="1.8"
+            />
+            {/* 四角星芯（Ni 主导直觉之光） */}
+            <path
+              class="infj-star"
+              d="M80 56 L84.5 73.5 L102 78 L84.5 82.5 L80 100 L75.5 82.5 L58 78 L75.5 73.5 Z"
+              fill="url(#infj-g)"
+              fill-opacity="0.88"
+            />
+            {/* 认知功能星点 Ni Fe Ti Se */}
+            <text x="80" y="21" text-anchor="middle" fill="currentColor" class="text-[8px] font-mono fill-(--text-3)">Ni</text>
+            <text x="139" y="83" text-anchor="middle" fill="currentColor" class="text-[8px] font-mono fill-(--text-3)">Fe</text>
+            <text x="80" y="148" text-anchor="middle" fill="currentColor" class="text-[8px] font-mono fill-(--text-3)">Ti</text>
+            <text x="21" y="83" text-anchor="middle" fill="currentColor" class="text-[8px] font-mono fill-(--text-3)">Se</text>
+          </svg>
+        </div>
+
+        <div class="mt-2 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-(--primary)/12 border border-(--primary)/25 text-(--primary) font-mono text-xs font-bold tracking-wider">
+          {p.mbti}
+        </div>
+        <div class="text-xs text-(--text-3) mt-1">{p.archetype}</div>
+      </div>
+
+      {/* 右侧：人格画像 + 四维倾向进度条 */}
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <h3 class="flex items-center gap-2 font-bold text-lg text-(--text-1)">
+            <span class="w-8 h-8 rounded-lg bg-(--primary)/10 flex items-center justify-center">
+              <Icon name="material-symbols:psychology-alt-rounded" class="text-(--primary) text-lg" />
+            </span>
+            人格档案
+          </h3>
+          <span class="text-xs font-medium px-2.5 py-0.5 rounded-md bg-black/[0.04] dark:bg-white/[0.06] text-(--primary)">
+            {p.tagline}
+          </span>
+        </div>
+
+        <p class="text-sm text-(--text-2) leading-relaxed mb-4">
+          {p.quote}
+        </p>
+
+        {/* 四维 MBTI 谱系条 */}
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-5 gap-y-3 mb-4">
+          {p.traits.map((t) => (
+            <div class="trait-row">
+              <div class="flex items-center justify-between text-xs mb-1">
+                <span class="font-medium text-(--text-1)">
+                  <span class="font-mono text-(--primary) mr-1">{t.leftCode}</span>{t.leftLabel}
+                </span>
+                <span class="font-mono tabular-nums text-(--text-3)">{t.pct}%</span>
+                <span class="text-(--text-3)">
+                  {t.rightLabel}<span class="font-mono ml-1">{t.rightCode}</span>
+                </span>
+              </div>
+              <div class="h-1.5 rounded-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden">
+                <div
+                  class="progress-fill h-full rounded-full transition-[width] duration-700 ease-out"
+                  data-progress-target={`${t.pct}%`}
+                  style="width: 0%; background: linear-gradient(90deg, oklch(0.62 0.17 var(--hue)), oklch(0.76 0.16 calc(var(--hue) + 28)));"
+                ></div>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* 性格关键词 */}
+        <div class="flex flex-wrap gap-2">
+          {p.keywords.map((kw) => (
+            <span class="px-2.5 py-0.5 rounded-full text-xs border border-(--line-divider) bg-black/[0.025] dark:bg-white/[0.05] text-(--text-2)">
+              # {kw}
+            </span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+)}
+
+{/* ================================================================
+    模块 1 & 2：能力星图（SVG 六维雷达）+ 正在攻克（动态进度条）
     ================================================================ */}
 <div class="about-modules grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
 
-  {/* ── 模块 1：正在攻克（学习进度） ── */}
-  <div class="module-card card-base p-5">
-    <h3 class="flex items-center gap-2 font-bold text-lg mb-4">
-      <span class="w-8 h-8 rounded-lg bg-(--primary)/10 flex items-center justify-center">
-        <Icon name="material-symbols:rocket-launch-rounded" class="text-(--primary) text-lg" />
-      </span>
-      正在攻克
-    </h3>
-    <div class="space-y-4">
-      {aboutConfig.progress.map((item) => (
-        <div>
-          <div class="flex justify-between text-sm mb-1.5">
-            <span class="font-medium text-(--text-1)">{item.name}</span>
-            <span class="text-(--text-3) tabular-nums">{item.progress}%</span>
-          </div>
-          <div class="progress-track h-2 rounded-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden">
-            <div
-              class="progress-fill h-full rounded-full"
-              style={`width: ${item.progress}%; background: linear-gradient(90deg, oklch(0.6 0.15 var(--hue)), oklch(0.78 0.13 var(--hue)));`}
+  {/* ── 能力星图（SVG Radar） ── */}
+  {radarAxes.length > 0 && (
+    <div class="module-card card-base p-5 flex flex-col">
+      <h3 class="flex items-center gap-2 font-bold text-lg mb-2">
+        <span class="w-8 h-8 rounded-lg bg-(--primary)/10 flex items-center justify-center">
+          <Icon name="material-symbols:hexagon-outline-rounded" class="text-(--primary) text-lg" />
+        </span>
+        能力星图
+      </h3>
+
+      <div class="flex-1 flex items-center justify-center my-1">
+        <svg class="radar-svg w-full max-w-[300px] h-auto overflow-visible" viewBox="0 0 320 272" fill="none">
+          <defs>
+            <radialGradient id="about-radar-fill" cx="50%" cy="50%" r="55%">
+              <stop offset="0%" stop-color="oklch(0.74 0.22 var(--hue))" stop-opacity="0.48" />
+              <stop offset="100%" stop-color="oklch(0.62 0.18 calc(var(--hue) + 32))" stop-opacity="0.14" />
+            </radialGradient>
+          </defs>
+
+          {/* 同心六边形网格 */}
+          {rings.map((pts, rIdx) => (
+            <polygon
+              points={pts}
+              stroke="currentColor"
+              class="text-black/10 dark:text-white/12"
+              stroke-width={rIdx === rings.length - 1 ? "1.2" : "0.9"}
+              stroke-dasharray={rIdx < rings.length - 1 ? "2 3" : undefined}
+            />
+          ))}
+
+          {/* 轴线 */}
+          {spokes.map((pt) => (
+            <line
+              x1={cx}
+              y1={cy}
+              x2={pt.x}
+              y2={pt.y}
+              stroke="currentColor"
+              class="text-black/10 dark:text-white/10"
+              stroke-width="0.9"
+            />
+          ))}
+
+          {/* 数据多边形 */}
+          <polygon
+            class="radar-poly"
+            points={dataPolygon}
+            fill="url(#about-radar-fill)"
+            stroke="oklch(0.72 0.2 var(--hue))"
+            stroke-width="2"
+            stroke-linejoin="round"
+          />
+
+          {/* 顶点光点 + 轴文字标签 */}
+          {dataPts.map((pt, idx) => (
+            <circle
+              cx={pt.x}
+              cy={pt.y}
+              r="4"
+              data-radar-dot={idx}
+              fill="oklch(0.78 0.21 var(--hue))"
+              stroke="var(--card-bg)"
+              stroke-width="1.8"
+              class="radar-dot transition-all duration-200"
+            />
+          ))}
+
+          {labelPts.map((pt, idx) => (
+            <text
+              x={pt.x}
+              y={pt.y + 4}
+              text-anchor="middle"
+              class="text-[11px] font-medium fill-(--text-2) select-none"
             >
+              {radarAxes[idx].label}
+            </text>
+          ))}
+        </svg>
+      </div>
+
+      {/* 交互维度切片 */}
+      <div class="grid grid-cols-2 gap-2 mt-2">
+        {radarAxes.map((ax, idx) => (
+          <div
+            class="radar-axis-chip flex items-center justify-between px-2.5 py-1.5 rounded-lg border border-(--line-divider) bg-black/[0.02] dark:bg-white/[0.04] hover:border-(--primary)/45 transition-colors text-xs"
+            data-radar-chip={idx}
+          >
+            <div class="min-w-0">
+              <div class="font-medium text-(--text-1) truncate">{ax.label}</div>
+              <div class="text-[11px] text-(--text-3) truncate">{ax.note}</div>
             </div>
+            <span class="font-mono font-semibold text-(--primary) ml-2 tabular-nums">{ax.value}</span>
           </div>
-          <p class="text-xs text-(--text-3) mt-1">{item.note}</p>
-        </div>
-      ))}
+        ))}
+      </div>
+    </div>
+  )}
+
+  {/* ── 正在攻克（学习进度） ── */}
+  <div class="module-card card-base p-5 flex flex-col justify-between">
+    <div>
+      <h3 class="flex items-center gap-2 font-bold text-lg mb-4">
+        <span class="w-8 h-8 rounded-lg bg-(--primary)/10 flex items-center justify-center">
+          <Icon name="material-symbols:rocket-launch-rounded" class="text-(--primary) text-lg" />
+        </span>
+        正在攻克
+      </h3>
+      <div class="space-y-5">
+        {aboutConfig.progress.map((item) => (
+          <div class="group">
+            <div class="flex justify-between text-sm mb-1.5">
+              <span class="font-medium text-(--text-1) group-hover:text-(--primary) transition-colors">{item.name}</span>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-(--primary)/10 text-(--primary) tabular-nums">{item.progress}%</span>
+            </div>
+            <div class="progress-track h-2 rounded-full bg-black/[0.06] dark:bg-white/[0.08] overflow-hidden">
+              <div
+                class="progress-fill h-full rounded-full transition-[width] duration-700 ease-out"
+                data-progress-target={`${item.progress}%`}
+                style="width: 0%; background: linear-gradient(90deg, oklch(0.6 0.16 var(--hue)), oklch(0.78 0.14 calc(var(--hue) + 26)));"
+              >
+              </div>
+            </div>
+            {item.note && <p class="text-xs text-(--text-3) mt-1.5">{item.note}</p>}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="mt-5 pt-3 border-t border-(--line-divider) flex items-center justify-between text-xs text-(--text-3)">
+      <span class="inline-flex items-center gap-1.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        持续迭代中
+      </span>
+      <span class="font-mono">ACTIVE THREADS: {aboutConfig.progress.length}</span>
     </div>
   </div>
+</div>
 
-  {/* ── 模块 2：装备栏（技术栈） ── */}
+{/* ================================================================
+    模块 3 & 4：装备栏（技术栈）+ 当前切面（Focus & Vibe）
+    ================================================================ */}
+<div class="about-modules grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+
+  {/* ── 装备栏 ── */}
   <div class="module-card card-base p-5">
     <h3 class="flex items-center gap-2 font-bold text-lg mb-4">
       <span class="w-8 h-8 rounded-lg bg-(--primary)/10 flex items-center justify-center">
@@ -44,18 +305,47 @@ import { aboutConfig } from "@/config/aboutConfig";
       </span>
       装备栏
     </h3>
-    <div class="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
+    <div class="grid grid-cols-2 gap-2.5 text-sm">
       {aboutConfig.equip.map((row) => (
-        <div class="equip-row flex flex-col">
-          <span class="text-xs text-(--text-3)">{row.cat}</span>
-          <span class="font-medium text-(--text-2)">{row.items}</span>
+        <div class="equip-row flex flex-col p-2.5 rounded-xl border border-(--line-divider) bg-black/[0.02] dark:bg-white/[0.04] hover:border-(--primary)/40 transition-colors">
+          <span class="text-[11px] font-mono text-(--text-3) mb-0.5">{row.cat}</span>
+          <span class="font-medium text-(--text-2) text-xs sm:text-sm">{row.items}</span>
         </div>
       ))}
     </div>
   </div>
+
+  {/* ── 当前切面（Focus & Vibe） ── */}
+  {aboutConfig.vibe && aboutConfig.vibe.length > 0 && (
+    <div class="module-card card-base p-5 flex flex-col justify-between">
+      <div>
+        <h3 class="flex items-center gap-2 font-bold text-lg mb-4">
+          <span class="w-8 h-8 rounded-lg bg-(--primary)/10 flex items-center justify-center">
+            <Icon name="material-symbols:neurology-rounded" class="text-(--primary) text-lg" />
+          </span>
+          当前切面
+        </h3>
+        <div class="space-y-2.5">
+          {aboutConfig.vibe.map((v) => (
+            <div class="flex items-start gap-3 p-2.5 rounded-xl border border-(--line-divider) bg-black/[0.02] dark:bg-white/[0.04] hover:border-(--primary)/40 transition-colors">
+              <div class="w-7 h-7 rounded-lg bg-(--primary)/10 flex items-center justify-center shrink-0 mt-0.5">
+                <Icon name={v.icon} class="text-(--primary) text-base" />
+              </div>
+              <div class="min-w-0">
+                <div class="text-[11px] text-(--text-3)">{v.label}</div>
+                <div class="text-sm font-medium text-(--text-1)">{v.value}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  )}
 </div>
 
-{/* ── 模块 3：博客时间线 ── */}
+{/* ================================================================
+    模块 5：博客时间线
+    ================================================================ */}
 <div class="module-card card-base p-5 mb-4">
   <h3 class="flex items-center gap-2 font-bold text-lg mb-4">
     <span class="w-8 h-8 rounded-lg bg-(--primary)/10 flex items-center justify-center">
@@ -63,16 +353,74 @@ import { aboutConfig } from "@/config/aboutConfig";
     </span>
     博客时间线
   </h3>
-  <div class="timeline relative pl-6">
-    <div class="timeline-line absolute left-[9px] top-2 bottom-2 w-0.5 bg-(--line-divider)"></div>
+  <div class="timeline relative pl-8">
+    <div
+      class="timeline-line absolute left-[13px] top-3 bottom-3 w-0.5 rounded-full"
+      style="background: linear-gradient(to bottom, oklch(0.72 0.18 var(--hue)), oklch(0.68 0.12 var(--hue) / 0.2));"
+    ></div>
     {aboutConfig.timeline.map((node) => (
-      <div class="timeline-node relative pb-4 last:pb-0">
-        <div class="node-dot absolute -left-6 top-1 w-4 h-4 rounded-full bg-(--primary) ring-4 ring-(--card-bg) flex items-center justify-center">
-          <div class="w-1.5 h-1.5 rounded-full bg-white/90"></div>
+      <div class="timeline-node group relative pb-5 last:pb-0">
+        <div class="node-dot absolute -left-8 top-0.5 w-7 h-7 rounded-full bg-(--card-bg) border border-(--primary)/45 shadow-sm flex items-center justify-center group-hover:scale-110 group-hover:border-(--primary) transition-transform">
+          <Icon name={node.icon || "material-symbols:commit-rounded"} class="text-(--primary) text-sm" />
         </div>
-        <span class="text-xs text-(--text-3) font-mono">{node.date}</span>
-        <p class="text-sm text-(--text-2) font-medium mt-0.5">{node.title}</p>
+        <span class="inline-block text-xs text-(--primary) font-mono px-2 py-0.5 rounded bg-(--primary)/10 mb-1">{node.date}</span>
+        <p class="text-sm text-(--text-1) font-medium group-hover:text-(--primary) transition-colors">{node.title}</p>
       </div>
     ))}
   </div>
 </div>
+
+<style>
+  .infj-orbit {
+    transform-origin: 80px 80px;
+    animation: about-infj-spin 24s linear infinite;
+  }
+  .infj-star {
+    transform-origin: 80px 78px;
+    animation: about-star-breathe 3.6s ease-in-out infinite;
+  }
+  .radar-poly {
+    transform-origin: 160px 136px;
+    transition: transform 0.35s ease, filter 0.35s ease;
+  }
+  .radar-svg:hover .radar-poly {
+    filter: drop-shadow(0 0 10px oklch(0.72 0.2 var(--hue) / 0.45));
+  }
+  .radar-dot.active {
+    r: 6.2;
+    filter: drop-shadow(0 0 8px oklch(0.76 0.22 var(--hue)));
+  }
+  @keyframes about-infj-spin {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes about-star-breathe {
+    0%, 100% { transform: scale(1); opacity: 0.88; }
+    50% { transform: scale(1.09); opacity: 1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .infj-orbit, .infj-star { animation: none; }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    function bindAboutRadar() {
+      var chips = document.querySelectorAll("[data-radar-chip]");
+      chips.forEach(function (chip) {
+        if (chip.dataset.radarBound) return;
+        chip.dataset.radarBound = "1";
+        var idx = chip.getAttribute("data-radar-chip");
+        var dot = document.querySelector('[data-radar-dot="' + idx + '"]');
+        if (!dot) return;
+        chip.addEventListener("mouseenter", function () { dot.classList.add("active"); });
+        chip.addEventListener("mouseleave", function () { dot.classList.remove("active"); });
+      });
+    }
+    bindAboutRadar();
+    if (!window.__aboutRadarInit) {
+      window.__aboutRadarInit = true;
+      document.addEventListener("swup:page:view", bindAboutRadar);
+      document.addEventListener("astro:page-load", bindAboutRadar);
+    }
+  })();
+</script>

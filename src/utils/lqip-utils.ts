@@ -78,7 +78,23 @@ export function getLqipProps(
 }
 
 /**
- * LQIP fade-in：图片加载完成后淡出占位渐变。
+ * 将图片标记为已加载（优先 await decode 避免大图解帧掉帧）
+ */
+function revealImage(img: HTMLImageElement, placeholder?: HTMLElement | null): void {
+	const apply = () => {
+		img.style.opacity = "1";
+		img.dataset.imgState = "loaded";
+		if (placeholder) placeholder.classList.add("loaded");
+	};
+	if (typeof img.decode === "function") {
+		img.decode().then(apply, apply);
+	} else {
+		apply();
+	}
+}
+
+/**
+ * LQIP fade-in + 正文懒加载图片渐进显影（Shimmer 骨架 → Blur-up 解码清晰）
  * 纯函数（本模块被 frontmatter 导入，顶层不能有 DOM 副作用），
  * 监听器由 layout-init.ts 注册。
  */
@@ -92,15 +108,12 @@ export function initImageLoadFadeIn(): void {
 		if (!img) return;
 
 		if (img.complete && img.naturalWidth > 0) {
-			img.style.opacity = "1";
-			placeholder.classList.add("loaded");
+			revealImage(img, placeholder);
 		} else {
+			img.dataset.imgState = "loading";
 			img.addEventListener(
 				"load",
-				() => {
-					img.style.opacity = "1";
-					placeholder.classList.add("loaded");
-				},
+				() => revealImage(img, placeholder),
 				{ once: true },
 			);
 			img.addEventListener(
@@ -109,9 +122,71 @@ export function initImageLoadFadeIn(): void {
 					if (!container.classList.contains("cover-image-container")) {
 						placeholder.classList.add("loaded");
 					}
+					img.dataset.imgState = "loaded";
 				},
 				{ once: true },
 			);
 		}
+	});
+
+	// 正文懒加载图片渐进显影 + 临近视口预解码
+	const bodyImgs = document.querySelectorAll<HTMLImageElement>(
+		".custom-md img:not([data-lqip-init]):not(.plantuml-image):not(.no-lazy-fx)",
+	);
+	if (!bodyImgs.length) return;
+
+	const nearObserver =
+		"IntersectionObserver" in window
+			? new IntersectionObserver(
+					(entries) => {
+						entries.forEach((entry) => {
+							if (!entry.isIntersecting) return;
+							const target = entry.target as HTMLImageElement;
+							nearObserver?.unobserve(target);
+							if (target.complete && target.naturalWidth > 0) {
+								revealImage(target, null);
+							}
+						});
+					},
+					{ rootMargin: "260px 0px" },
+				)
+			: null;
+
+	bodyImgs.forEach((img) => {
+		if (img.closest(".katex, .expressive-code, .avatar-ring")) return;
+		img.setAttribute("data-lqip-init", "1");
+		const figure = img.closest("figure");
+
+		const markLoaded = () => {
+			revealImage(img, null);
+			if (figure) figure.classList.add("img-loaded");
+		};
+
+		if (img.complete && img.naturalWidth > 0) {
+			markLoaded();
+			return;
+		}
+
+		img.dataset.imgState = "loading";
+		if (figure) figure.classList.add("img-loading");
+
+		img.addEventListener(
+			"load",
+			() => {
+				if (figure) figure.classList.remove("img-loading");
+				markLoaded();
+			},
+			{ once: true },
+		);
+		img.addEventListener(
+			"error",
+			() => {
+				if (figure) figure.classList.remove("img-loading");
+				img.dataset.imgState = "loaded";
+			},
+			{ once: true },
+		);
+
+		nearObserver?.observe(img);
 	});
 }

@@ -34,6 +34,36 @@ export interface AboutTimelineItem {
 	icon?: string;
 }
 
+export interface AboutPersonalityTrait {
+	leftCode: string;
+	leftLabel: string;
+	rightCode: string;
+	rightLabel: string;
+	/** 左侧倾向百分比（0-100） */
+	pct: number;
+}
+
+export interface AboutPersonality {
+	mbti: string;
+	archetype: string;
+	tagline: string;
+	quote: string;
+	keywords: string[];
+	traits: AboutPersonalityTrait[];
+}
+
+export interface AboutRadarAxis {
+	label: string;
+	value: number;
+	note: string;
+}
+
+export interface AboutVibeItem {
+	icon: string;
+	label: string;
+	value: string;
+}
+
 export const aboutConfig = {
 	/** 头像下方的身份徽章，增删就是增删数组元素 */
 	badges: [
@@ -83,4 +113,37 @@ export const aboutConfig = {
 			icon: "material-symbols:rocket-launch",
 		},
 	] as AboutTimelineItem[],
+
+	/** 「博主视角 · 人格档案」：MBTI 倾向与自述标签 */
+	personality: {
+		mbti: "INFJ-T",
+		archetype: "提倡者 · Advocate",
+		tagline: "理想主义的逆向解构者",
+		quote: "处处为人着想的（已经在努力克制了）INFJ 一枚——在反编译与汇编的因果链里，把「怎么做」追问成「为什么」。",
+		keywords: ["深度共情", "直觉洞察", "逻辑洁癖", "长期主义"],
+		traits: [
+			{ leftCode: "I", leftLabel: "内向", rightCode: "E", rightLabel: "外向", pct: 76 },
+			{ leftCode: "N", leftLabel: "直觉", rightCode: "S", rightLabel: "实感", pct: 84 },
+			{ leftCode: "F", leftLabel: "情感", rightCode: "T", rightLabel: "理性", pct: 62 },
+			{ leftCode: "J", leftLabel: "笃定", rightCode: "P", rightLabel: "随性", pct: 71 },
+		],
+	} as AboutPersonality,
+
+	/** 「能力星图」：6 维 SVG 雷达图（0-100） */
+	radar: [
+		{ label: "静态逆向", value: 72, note: "IDA · Ghidra" },
+		{ label: "移动安全", value: 66, note: "JADX · Frida" },
+		{ label: "二进制 Pwn", value: 68, note: "gdb · pwn.college" },
+		{ label: "混淆对抗", value: 56, note: "控制流 · 反调试" },
+		{ label: "AI 安全", value: 60, note: "模型与提示对抗" },
+		{ label: "工程脚本", value: 78, note: "Python · Bash · JS" },
+	] as AboutRadarAxis[],
+
+	/** 「当前切面」：近况与日常状态卡片 */
+	vibe: [
+		{ icon: "material-symbols:radar-rounded", label: "当前主线", value: "pwn.college & CET-6 冲刺" },
+		{ icon: "material-symbols:memory-rounded", label: "研究焦点", value: "Android 逆向 / 系统提权 / AI 安全" },
+		{ icon: "material-symbols:edit-note-rounded", label: "记录方式", value: "Obsidian 双链笔记 → Firefly 归档" },
+		{ icon: "material-symbols:auto-awesome-rounded", label: "信条", value: "Slow is smooth, smooth is fast." },
+	] as AboutVibeItem[],
 };

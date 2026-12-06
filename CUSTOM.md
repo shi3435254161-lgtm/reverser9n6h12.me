@@ -33,18 +33,21 @@
 
 | 文件 | 作用 |
 |---|---|
-| `src/components/features/Preloader.astro` | 首访加载屏（萤火虫光环，sessionStorage 只播一次）；`pointer-events:none` 且 `DOMContentLoaded` 后即淡出，不拖慢 LCP |
-| `src/components/about/AboutHero.astro` | 关于页头像卡（呼吸光环 + 徽章 + 社交按钮） |
-| `src/components/about/AboutModules.astro` | 关于页三模块（进度 / 装备栏 / 时间线） |
+| `src/components/features/Preloader.astro` | 首访加载屏（赛博逆向星环 SVG + Hex 字符解码 + 进度条，sessionStorage 只播一次）；`pointer-events:none` 且 `DOMContentLoaded` 后即淡出，不拖慢 LCP |
+| `src/components/about/AboutHero.astro` | 关于页头像卡（赛博星云 SVG 横幅 + 双环光晕 + INFJ 徽记 + 徽章 + 社交按钮） |
+| `src/components/about/AboutModules.astro` | 关于页五模块（INFJ 人格档案卡 / 6 维 SVG 能力星图 / 正在攻克动态进度条 / 装备栏 / 当前切面 / 时间线） |
+| `src/config/aboutConfig.ts` | 关于页自定义配置（badges / progress / equip / timeline / personality / radar / vibe） |
+| `public/img/cursor/*.svg` | 自定义赛博紫色指针 SVG 光标套件（`default.svg` / `pointer.svg` / `text.svg`） |
 | `src/components/layout/FeaturedPost.astro` | 首页头条大卡（pinned 优先，无置顶则最新一篇） |
 | `src/components/layout/SeriesStrip.astro` | 首页系列速览卡 |
 | `src/components/controls/MobileTabBar.astro` | 移动端底部 Tab 栏 |
 | — | 移动端抽屉改为「打开/关闭时同步设置 inert」，不再等主 JS 包的观察器（慢网下会点不动） |
 | `src/components/layout/PostPage.astro` | 支持 `excludeSlug`，首页把头条文章从列表里去掉，避免同一篇出现两次 |
 | `src/components/layout/NavMenuPanel.astro` | 抽屉开合改为内联经典脚本（不等打包 JS），慢网/弱设备也能点 |
-| `src/components/features/Extras.astro` | 控制台彩蛋 / Konami 二进制雨 / 光标聚光 / 滚动渐显 / 文章滑动切换 |
+| `src/components/features/Extras.astro` | 自定义赛博光标星环与点击波纹 / 光标聚光 / 滚动交错渐显与进度条触发 / 控制台彩蛋 / Konami 二进制雨 / 文章滑动切换 |
 | `src/plugins/remark-mark.js` | Obsidian 高亮语法（`==text==` → `<mark>`），跳过代码/公式 |
-| `src/styles/polish.css` | 观感打磨层：颗粒、视差、标点、首字下沉、标题标记、引用/表格、进度环、代码块圆点等 |
+| `src/utils/lqip-utils.ts` | 渐进懒加载显影（`img.decode()` + Shimmer 骨架 + 正文图片 blur-up） |
+| `src/styles/polish.css` | 观感打磨层：颗粒、视差、自定义光标图标与波纹、LQIP Shimmer/Blur-up、标点、首字下沉、标题标记、引用/表格、进度环、代码块圆点等 |
 | `public/manifest.webmanifest` | PWA 清单 |
 | `public/pwa/icon-192.png`、`icon-512.png` | PWA 图标（由 favicon 生成） |
 | `public/sw.js` | Service Worker（导航网络优先、`_astro/*` 纯缓存优先、其余静态资源缓存优先+后台更新） |
