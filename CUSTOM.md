@@ -43,6 +43,7 @@
 | `src/components/layout/PostPage.astro` | 支持 `excludeSlug`，首页把头条文章从列表里去掉，避免同一篇出现两次 |
 | `src/components/layout/NavMenuPanel.astro` | 抽屉开合改为内联经典脚本（不等打包 JS），慢网/弱设备也能点 |
 | `src/components/features/Extras.astro` | 控制台彩蛋 / Konami 二进制雨 / 光标聚光 / 滚动渐显 / 文章滑动切换 |
+| `src/plugins/remark-mark.js` | Obsidian 高亮语法（`==text==` → `<mark>`），跳过代码/公式 |
 | `src/styles/polish.css` | 观感打磨层：颗粒、视差、标点、首字下沉、标题标记、引用/表格、进度环、代码块圆点等 |
 | `public/manifest.webmanifest` | PWA 清单 |
 | `public/pwa/icon-192.png`、`icon-512.png` | PWA 图标（由 favicon 生成） |
@@ -74,7 +75,7 @@
 | `src/styles/banner-home.css` | Hero 标题渐变字 |
 | `src/styles/transition.css` | 进度条渐变 + 尾光点 |
 | `src/styles/pages/friends.css` | 友链卡片交错入场/悬浮 |
-| `src/styles/markdown.css` | 中文两端对齐 + 字距 |
+| `src/styles/markdown.css` | 中文两端对齐 + 字距、Obsidian `<mark>` 高亮荧光笔双模式样式 |
 | `deploy.ps1` | 改为只 commit + push source |
 
 ## 升级步骤

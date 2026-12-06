@@ -49,6 +49,7 @@ import { rehypePlantuml } from "./src/plugins/rehype-plantuml.mjs";
 import { parseDirectiveNode } from "./src/plugins/remark-directive-rehype.js";
 import { remarkExcerpt } from "./src/plugins/remark-excerpt.js";
 import { remarkImageGrid } from "./src/plugins/remark-image-grid.js";
+import { remarkMark } from "./src/plugins/remark-mark.js";
 import { remarkMermaid } from "./src/plugins/remark-mermaid.js";
 import { remarkPlantuml } from "./src/plugins/remark-plantuml.js";
 import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs";
@@ -294,6 +295,7 @@ export default defineConfig({
 				remarkReadingTime,
 				remarkWikiLink,
 				remarkImageGrid,
+				remarkMark,
 				remarkExcerpt,
 				remarkDirective,
 				remarkSectionize,
