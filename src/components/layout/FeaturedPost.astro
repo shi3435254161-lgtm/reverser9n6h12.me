@@ -31,6 +31,7 @@ const cover = post?.data.image || "";
 					<img
 						src={cover}
 						alt={post.data.title}
+						decoding="async"
 						class="w-full h-full object-cover featured-cover"
 					/>
 					<div class="absolute inset-0 featured-scrim" />

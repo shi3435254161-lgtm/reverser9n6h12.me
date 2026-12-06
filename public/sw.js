@@ -5,7 +5,7 @@
  *  - 其余同源 GET：网络优先，缓存兜底
  * 页面切换走 Swup 的 fetch，同样命中本 worker，弱网下可从缓存秒开。
  */
-const VERSION = "v1";
+const VERSION = "v3";
 const STATIC_CACHE = `static-${VERSION}`;
 const PAGE_CACHE = `pages-${VERSION}`;
 
@@ -60,17 +60,16 @@ self.addEventListener("fetch", (event) => {
 
 	const url = new URL(request.url);
 	if (url.origin !== self.location.origin) return;
-	// 搜索接口与统计接口始终走网络
-	if (url.pathname.startsWith("/api/")) return;
-
-	// 整页导航：网络优先
+	// 整页导航：网络优先（仅缓存 2xx 响应，避免把临时报错页写进离线缓存）
 	if (request.mode === "navigate") {
 		event.respondWith(
 			(async () => {
 				try {
 					const fresh = await fetch(request);
-					const cache = await caches.open(PAGE_CACHE);
-					cache.put(request, fresh.clone());
+					if (fresh && fresh.ok && fresh.type === "basic") {
+						const cache = await caches.open(PAGE_CACHE);
+						cache.put(request, fresh.clone());
+					}
 					return fresh;
 				} catch (e) {
 					const cached = await caches.match(request);
@@ -84,11 +83,13 @@ self.addEventListener("fetch", (event) => {
 		return;
 	}
 
-	// 静态资源：缓存优先 + 后台更新
+	// 静态资源：带内容哈希的 /_astro/* 永不变更，纯缓存优先；其余静态资源缓存优先 + 后台更新
 	if (isStaticAsset(url)) {
+		const isImmutable = url.pathname.startsWith("/_astro/");
 		event.respondWith(
 			(async () => {
 				const cached = await caches.match(request);
+				if (cached && isImmutable) return cached;
 				const network = fetch(request)
 					.then(async (res) => {
 						if (res && res.ok) {

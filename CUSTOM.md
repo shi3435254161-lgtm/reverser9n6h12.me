@@ -33,7 +33,7 @@
 
 | 文件 | 作用 |
 |---|---|
-| `src/components/features/Preloader.astro` | 首访加载屏（萤火虫光环，sessionStorage 只播一次）；`pointer-events:none` 不吃早期点击 |
+| `src/components/features/Preloader.astro` | 首访加载屏（萤火虫光环，sessionStorage 只播一次）；`pointer-events:none` 且 `DOMContentLoaded` 后即淡出，不拖慢 LCP |
 | `src/components/about/AboutHero.astro` | 关于页头像卡（呼吸光环 + 徽章 + 社交按钮） |
 | `src/components/about/AboutModules.astro` | 关于页三模块（进度 / 装备栏 / 时间线） |
 | `src/components/layout/FeaturedPost.astro` | 首页头条大卡（pinned 优先，无置顶则最新一篇） |
@@ -46,7 +46,7 @@
 | `src/styles/polish.css` | 观感打磨层：颗粒、视差、标点、首字下沉、标题标记、引用/表格、进度环、代码块圆点等 |
 | `public/manifest.webmanifest` | PWA 清单 |
 | `public/pwa/icon-192.png`、`icon-512.png` | PWA 图标（由 favicon 生成） |
-| `public/sw.js` | Service Worker（导航网络优先，静态资源缓存优先） |
+| `public/sw.js` | Service Worker（导航网络优先、`_astro/*` 纯缓存优先、其余静态资源缓存优先+后台更新） |
 | `public/_headers` | Pages 缓存与安全头 |
 | `scripts/inject-font-preload.ts` | 构建后给子集 woff2 注入 preload（已挂进 build 链） |
 | `scripts/migrate-oss-images.mjs` | OSS 图片迁移为本地 webp（一次性） |
@@ -60,9 +60,11 @@
 
 | 文件 | 改动要点 |
 |---|---|
-| `src/layouts/Layout.astro` | PWA 清单/图标、SW 注册、preconnect、夜间主题逻辑、preload 说明 |
+| `src/layouts/Layout.astro` | PWA 清单/图标、SW 注册、按需 preconnect、夜间主题逻辑、preload 说明 |
 | `src/components/features/FontSetup.astro` | 手写 LXGW @font-face + `MANUAL_FONT_VARS` 排除 `<Font>` 渲染（绕 fontkitten 解析 bug） |
 | `src/components/layout/WallpaperSection.astro` | 修复 style 模板字面量未插值的 bug |
+| `src/components/features/Live2DWidget.astro` | 动态懒加载 `l2d-widget`（移动端零下载，桌面端 `requestIdleCallback` 延后挂载），GitHub 菜单指向本站作者 |
+| `src/components/features/MusicPlayer.astro` / `MusicPlayerView.astro` | 移除空 `src=""` 避免首屏触发无效图片请求 |
 | `src/components/comment/index.astro` | giscus 缺 `categoryId` 时整块隐藏 |
 | `src/utils/setting-utils.ts` | 19:00–07:00 强制暗色（含系统监听回调） |
 | `src/utils/scroll-utils.ts` | 真实阅读进度条（接管 `#progress-bar`） |

@@ -21,7 +21,7 @@
     align-items: center;
     justify-content: center;
     background: var(--page-bg, #fafafa);
-    transition: opacity 0.5s ease, visibility 0.5s ease;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
   }
   #preloader.done {
     opacity: 0;
@@ -89,17 +89,22 @@
       return;
     }
     function done() {
+      if (el.dataset.done === "1") return;
+      el.dataset.done = "1";
       el.classList.add("done");
-      setTimeout(function () { el.remove(); }, 600);
+      setTimeout(function () { el.remove(); }, 400);
+    }
+    function scheduleDone() {
+      requestAnimationFrame(function () {
+        setTimeout(done, 220);
+      });
     }
     sessionStorage.setItem("preloaderShown", "1");
-    if (document.readyState === "complete") {
-      // 极端情况：脚本解析时页面已加载完——直接短播后收场
-      setTimeout(done, 350);
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", scheduleDone, { once: true });
+      setTimeout(done, 900);
     } else {
-      window.addEventListener("load", done, { once: true });
-      // 兜底：无论 load 事件是否丢失，最多 2.5s 强制收场
-      setTimeout(done, 2500);
+      scheduleDone();
     }
   })();
 </script>

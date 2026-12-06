@@ -322,7 +322,12 @@ figure.expressive-code.frame::before {
 	border-radius: 10px;
 }
 
-/* ── 减少动效偏好：全部关掉 ── */
+/* ── 减少动效偏好或粗指针触屏设备：避免全屏混合模式损耗滑屏帧率 ── */
+@media (pointer: coarse) {
+	body::after {
+		display: none;
+	}
+}
 @media (prefers-reduced-motion: reduce) {
 	body::after {
 		display: none;

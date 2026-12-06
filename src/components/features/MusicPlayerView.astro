@@ -34,7 +34,7 @@ const viewConfigStr = JSON.stringify({
 <template id="playlist-item-template">
 <div class="playlist-item flex items-center gap-3 p-2 rounded-lg cursor-pointer hover:bg-neutral-50 dark:hover:bg-white/5 transition-colors group">
     <div class="w-8 h-8 rounded-md overflow-hidden shrink-0 relative bg-neutral-200 dark:bg-neutral-700">
-        <img src="" class="item-cover w-full h-full object-cover" loading="lazy" alt="" />
+        <img class="item-cover w-full h-full object-cover hidden" loading="lazy" alt="" />
         <!-- Active Indicator overlay with animated equalizer / play icon -->
         <div class="item-active-overlay absolute inset-0 bg-(--primary)/20 hidden items-center justify-center">
             <div class="eq-bars flex items-end gap-[2px] h-3.5">
@@ -250,7 +250,7 @@ const viewConfigStr = JSON.stringify({
                 ui.cover.src = track.pic;
                 ui.cover.alt = track.name + ' - ' + track.artist;
             } else {
-                ui.cover.src = '';
+                ui.cover.removeAttribute('src');
                 ui.cover.classList.add('opacity-0');
                 ui.cover.alt = cfg.i18n.noCover;
             }
@@ -312,7 +312,13 @@ const viewConfigStr = JSON.stringify({
             var title = clone.querySelector('.item-title');
             var artist = clone.querySelector('.item-artist');
 
-            img.src = track.pic || '';
+            if (track.pic) {
+                img.src = track.pic;
+                img.classList.remove('hidden');
+            } else {
+                img.removeAttribute('src');
+                img.classList.add('hidden');
+            }
             img.alt = track.name + ' - ' + track.artist;
             title.innerText = track.name;
             artist.innerText = track.artist;

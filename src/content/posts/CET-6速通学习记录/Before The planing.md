@@ -1,12 +1,16 @@
 ---
 title: CET-6速通-在此之前
+description: "用十天时间极限速通六级：交代当前 3500+ 词汇基础、听力短板与 5 套真题刷题计划。"
 tags:
   - learn
+category: CET
 series: CET-6速通
 author: 9n6h12
 image: /img/background/cetjiang.webp
 published: 2026-12-01T21:17:00+08:00
 seriesOrder: 1
+comment: true
+draft: false
 ---
 在正式开始更新这个系列之前，我先说明一下写这个专栏的目的：
 

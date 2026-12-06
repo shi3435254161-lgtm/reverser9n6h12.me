@@ -20,6 +20,7 @@ import BrowserChrome from "@/components/layout/BrowserChrome.astro";
 import {
 	analyticsConfig,
 	backgroundWallpaper,
+	commentConfig,
 	displaySettingsConfig,
 	expressiveCodeConfig,
 	musicPlayerConfig,
@@ -163,11 +164,19 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
 <html lang={siteLang} class="bg-(--page-bg) text-[14px] md:text-[16px]" data-wallpaper-mode={backgroundWallpaper.mode} data-fullscreen-layout={fullscreenLayout} data-has-wallpaper={hasWallpaper ? "" : undefined} data-tag-style={siteConfig.tagStyle ?? "pill"} data-category-style={siteConfig.categoryStyle ?? "rectangle"}>
   <head>
     <meta charset="UTF-8" />
-    {/* 预连接：音乐 API 与 giscus，缩短首交互延迟 */}
-    <link rel="preconnect" href="https://api.injahow.cn" crossorigin />
-    <link rel="preconnect" href="https://giscus.app" crossorigin />
-    <link rel="dns-prefetch" href="https://api.injahow.cn" />
-    <link rel="dns-prefetch" href="https://giscus.app" />
+    {/* 按需预连接：仅在对应能力启用时建连，避免无效握手 */}
+    {(musicPlayerConfig.showInNavbar || musicPlayerConfig.showInSidebar !== false) && (
+      <>
+        <link rel="preconnect" href="https://api.injahow.cn" crossorigin />
+        <link rel="dns-prefetch" href="https://api.injahow.cn" />
+      </>
+    )}
+    {commentConfig?.type === "giscus" && Boolean(commentConfig.giscus?.categoryId) && (
+      <>
+        <link rel="preconnect" href="https://giscus.app" crossorigin />
+        <link rel="dns-prefetch" href="https://giscus.app" />
+      </>
+    )}
     <style is:inline>
 			@layer properties, theme, base, components, utilities;
 		</style>
@@ -531,6 +540,7 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
 
     <!-- PWA -->
     <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content={siteConfig.title} />

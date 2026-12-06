@@ -1,6 +1,8 @@
 ---
 title: Addition：手写加法计算器
 published: 2026-12-01T09:00:00+08:00
+description: "从运行时栈读取 argv 字符串，用 atoi/itoa 实现一个只处理加法的命令行计算器。"
+image: ""
 tags:
   - pwn.college
 category: Pwn
