@@ -33,7 +33,7 @@
 
 | 文件 | 作用 |
 |---|---|
-| `src/components/features/Preloader.astro` | 首访加载屏（赛博逆向星环 SVG + Hex 字符解码 + 进度条，sessionStorage 只播一次）；`pointer-events:none` 且 `DOMContentLoaded` 后即淡出，不拖慢 LCP |
+| `src/components/features/Preloader.astro` | 首访加载屏（五瓣樱花逐瓣绽开 + 站点标题 + 细分进度线，内联 CSS 保证解析期即开始动画）；`pointer-events:none`，约 0.9s 后淡出，不拖慢 LCP |
 | `src/components/about/AboutHero.astro` | 关于页头像卡（赛博星云 SVG 横幅 + 双环光晕 + INFJ 徽记 + 徽章 + 社交按钮） |
 | `src/components/about/AboutModules.astro` | 关于页五模块（INFJ 人格档案卡 / 6 维 SVG 能力星图 / 正在攻克动态进度条 / 装备栏 / 当前切面 / 时间线） |
 | `src/config/aboutConfig.ts` | 关于页自定义配置（badges / progress / equip / timeline / personality / radar / vibe） |

@@ -72,6 +72,11 @@
     opacity: 0;
     filter: blur(4px);
   }
+  #preloader.done .pl-stage {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.28s ease, transform 0.28s ease;
+  }
 
   .pl-wash {
     position: absolute;
@@ -104,17 +109,17 @@
   }
   .pl-petals {
     transform-origin: 100px 100px;
-    animation: pl-breathe 5.5s ease-in-out 1s infinite;
+    animation: pl-breathe 5.5s ease-in-out 0.85s infinite;
   }
   .pl-petal {
     transform-origin: 100px 100px;
-    animation: pl-bloom 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: pl-bloom 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   .pl-petals > g:nth-child(1) .pl-petal { animation-delay: 0.02s; }
-  .pl-petals > g:nth-child(2) .pl-petal { animation-delay: 0.09s; }
-  .pl-petals > g:nth-child(3) .pl-petal { animation-delay: 0.16s; }
-  .pl-petals > g:nth-child(4) .pl-petal { animation-delay: 0.23s; }
-  .pl-petals > g:nth-child(5) .pl-petal { animation-delay: 0.3s; }
+  .pl-petals > g:nth-child(2) .pl-petal { animation-delay: 0.06s; }
+  .pl-petals > g:nth-child(3) .pl-petal { animation-delay: 0.10s; }
+  .pl-petals > g:nth-child(4) .pl-petal { animation-delay: 0.14s; }
+  .pl-petals > g:nth-child(5) .pl-petal { animation-delay: 0.18s; }
 
   .pl-word {
     font-family: var(--font-sans, ui-sans-serif), sans-serif;
@@ -124,7 +129,7 @@
     text-indent: 0.28em;
     color: var(--text-2, #574d67);
     opacity: 0;
-    animation: pl-rise 0.8s ease 0.25s forwards;
+    animation: pl-rise 0.7s ease 0.18s forwards;
   }
   html.dark .pl-word {
     color: var(--text-1, #ece9f5);
@@ -135,7 +140,7 @@
     letter-spacing: 0.1em;
     color: var(--text-3, #9b93ad);
     opacity: 0;
-    animation: pl-rise 0.8s ease 0.4s forwards;
+    animation: pl-rise 0.7s ease 0.3s forwards;
   }
 
   .pl-bar {
@@ -146,7 +151,7 @@
     background: color-mix(in oklch, var(--primary) 13%, transparent);
     overflow: hidden;
     opacity: 0;
-    animation: pl-rise 0.8s ease 0.5s forwards;
+    animation: pl-rise 0.7s ease 0.38s forwards;
   }
   .pl-bar-fill {
     width: 0%;
