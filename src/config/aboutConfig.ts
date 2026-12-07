@@ -126,9 +126,9 @@ export const aboutConfig = {
 	personality: {
 		mbti: "INFJ-T",
 		archetype: "提倡者 · Ti 强化",
-		tagline: "看人很准，对自己很狠",
-		quote: "认识一个人会一直剖析到看懂为止。看懂之后只有两种结果：是同类就全情投入，不是就安静退开。",
-		keywords: ["观察期很长", "道德底线硬", "操心型", "事后复盘"],
+		tagline: "想得多，做得慢",
+		quote: "先看很久，再决定要不要靠近。认定了会操心过头，发现不对就安静退开。",
+		keywords: ["慢热", "想得多", "有点操心", "爱复盘"],
 		traits: [
 			{ leftCode: "I", leftLabel: "内向", rightCode: "E", rightLabel: "外向", pct: 76 },
 			{ leftCode: "N", leftLabel: "直觉", rightCode: "S", rightLabel: "实感", pct: 84 },
@@ -144,11 +144,11 @@ export const aboutConfig = {
 	/** 「能力星图」：6 维 SVG 雷达图（0-100），按自评从高到低排列 */
 	radar: [
 		{ label: "AI", value: 72, note: "模型应用 · 提示工程" },
-		{ label: "二进制 Pwn", value: 38, note: "gdb · pwn.college" },
-		{ label: "移动安全", value: 34, note: "JADX · Frida" },
-		{ label: "混淆对抗", value: 26, note: "控制流 · 反调试" },
-		{ label: "静态逆向", value: 22, note: "IDA · Ghidra" },
-		{ label: "工程脚本", value: 10, note: "Python · Bash · JS" },
+		{ label: "静态逆向", value: 36, note: "IDA · Ghidra" },
+		{ label: "移动安全", value: 30, note: "JADX · Frida" },
+		{ label: "混淆对抗", value: 24, note: "控制流 · 反调试" },
+		{ label: "二进制 Pwn", value: 16, note: "gdb · pwn.college" },
+		{ label: "工程脚本", value: 8, note: "Python · Bash · JS" },
 	] as AboutRadarAxis[],
 
 	/** 「当前切面」：近况与日常状态卡片 */
