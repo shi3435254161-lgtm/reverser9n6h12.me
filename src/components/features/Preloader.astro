@@ -219,7 +219,7 @@
 
     function scheduleDone() {
       if (reduce) { done(); return; }
-      var remaining = Math.max(160, 480 - (performance.now() - start));
+      var remaining = Math.max(420, 940 - (performance.now() - start));
       setTimeout(done, remaining);
     }
 
@@ -228,6 +228,6 @@
     } else {
       document.addEventListener("DOMContentLoaded", scheduleDone, { once: true });
     }
-    setTimeout(done, 1150);
+    setTimeout(done, 1400);
   })();
 </script>
