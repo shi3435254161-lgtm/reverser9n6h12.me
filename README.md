@@ -1,3 +1,5 @@
+> 本站专属文档（配置、写作、魔改、部署、排错）见 [`docs/`](./docs/README.md)。
+
 
 <img src="./docs/images/1131.png" width = "350" height = "500" alt="Firefly" align=right />
 

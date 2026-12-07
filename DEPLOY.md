@@ -1,3 +1,5 @@
+> **本文档已过时**：当前只使用 GitHub Actions + GitHub Pages 一条链路，最新部署说明见 `docs/06-部署与发布.md`。
+
 # 部署与运维手册
 
 本文档描述当前推荐的部署链路（GitHub + Cloudflare Pages），以及评论、通知、PWA 的一次性配置。
