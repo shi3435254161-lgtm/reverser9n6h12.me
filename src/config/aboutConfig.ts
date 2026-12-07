@@ -50,6 +50,14 @@ export interface AboutPersonality {
 	quote: string;
 	keywords: string[];
 	traits: AboutPersonalityTrait[];
+	/** 认知功能栈，如 Ni → Fe → Ti → Se */
+	stack?: string[];
+	/** 九型人格，如 1w9 · 5 侧翼 */
+	enneagram?: string;
+	/** 大五人格一句话 */
+	bigfive?: string;
+	/** 四维倾向条的说明小字 */
+	traitsNote?: string;
 }
 
 export interface AboutRadarAxis {
@@ -117,16 +125,20 @@ export const aboutConfig = {
 	/** 「博主视角 · 人格档案」：MBTI 倾向与自述标签 */
 	personality: {
 		mbti: "INFJ-T",
-		archetype: "提倡者 · Advocate",
-		tagline: "理想主义的逆向解构者",
-		quote: "处处为人着想的（已经在努力克制了）INFJ 一枚——在反编译与汇编的因果链里，把「怎么做」追问成「为什么」。",
-		keywords: ["深度共情", "直觉洞察", "逻辑洁癖", "长期主义"],
+		archetype: "提倡者 · Ti 强化",
+		tagline: "看人很准，对自己很狠",
+		quote: "认识一个人会一直剖析到看懂为止。看懂之后只有两种结果：是同类就全情投入，不是就安静退开。",
+		keywords: ["观察期很长", "道德底线硬", "操心型", "事后复盘"],
 		traits: [
 			{ leftCode: "I", leftLabel: "内向", rightCode: "E", rightLabel: "外向", pct: 76 },
 			{ leftCode: "N", leftLabel: "直觉", rightCode: "S", rightLabel: "实感", pct: 84 },
 			{ leftCode: "F", leftLabel: "情感", rightCode: "T", rightLabel: "理性", pct: 62 },
 			{ leftCode: "J", leftLabel: "笃定", rightCode: "P", rightLabel: "随性", pct: 71 },
 		],
+		stack: ["Ni", "Fe", "Ti", "Se"],
+		enneagram: "1w9 · 5 侧翼",
+		bigfive: "低外向 · 高开放 · 高宜人 · 高内省",
+		traitsNote: "自评倾向，不是测评分数",
 	} as AboutPersonality,
 
 	/** 「能力星图」：6 维 SVG 雷达图（0-100），按自评从高到低排列 */

@@ -135,6 +135,7 @@ const dataPolygon = dataPts.map((pt) => `${pt.x},${pt.y}`).join(" ");
             </div>
           ))}
         </div>
+        {p.traitsNote && <p class="-mt-2 mb-3 text-[11px] text-(--text-3)">{p.traitsNote}</p>}
 
         {/* 性格关键词 */}
         <div class="flex flex-wrap gap-2">
@@ -144,6 +145,28 @@ const dataPolygon = dataPts.map((pt) => `${pt.x},${pt.y}`).join(" ");
             </span>
           ))}
         </div>
+
+        {(p.stack?.length || p.enneagram || p.bigfive) && (
+          <div class="mt-3 pt-3 border-t border-(--line-divider) space-y-1 text-[11px] text-(--text-3)">
+            {p.stack?.length ? (
+              <div class="flex items-center gap-1.5 font-mono">
+                <span class="opacity-70">功能</span>
+                {p.stack.map((fn, i) => (
+                  <>
+                    {i > 0 && <span class="opacity-40">→</span>}
+                    <span class="text-(--text-2)">{fn}</span>
+                  </>
+                ))}
+              </div>
+            ) : null}
+            {p.enneagram && (
+              <div><span class="opacity-70">九型</span> <span class="text-(--text-2)">{p.enneagram}</span></div>
+            )}
+            {p.bigfive && (
+              <div><span class="opacity-70">大五</span> <span class="text-(--text-2)">{p.bigfive}</span></div>
+            )}
+          </div>
+        )}
       </div>
     </div>
   </div>
@@ -287,7 +310,7 @@ const dataPolygon = dataPts.map((pt) => `${pt.x},${pt.y}`).join(" ");
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
         持续迭代中
       </span>
-      <span class="font-mono">ACTIVE THREADS: {aboutConfig.progress.length}</span>
+      <span class="font-mono">进行中 {aboutConfig.progress.length} 项</span>
     </div>
   </div>
 </div>
