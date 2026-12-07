@@ -12,7 +12,7 @@ export const profileConfig: ProfileConfig = {
 	name: "9n6h12",
 
 	// 个人签名
-	bio: "悟已往之不鉴，知来者之可追。",
+	bio: "悟已往之不谏，知来者之可追。",
 
 	// 链接配置
 	// 已经预装的图标集：fa7-brands，fa7-regular，fa7-solid，material-symbols，simple-icons
