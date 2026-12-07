@@ -26,7 +26,12 @@ git commit -q -m $Message
 
 Write-Host "[3/3] Pushing to source branch (triggers Actions)..."
 git push origin source
-if ($LASTEXITCODE -ne 0) { throw "Push failed: check network or SSH key." }
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "Direct push failed. Retrying through local proxy 127.0.0.1:7890 (connect.exe tunnel)..."
+    $env:GIT_SSH_COMMAND = 'ssh -o ProxyCommand="connect -H 127.0.0.1:7890 %h %p" -o StrictHostKeyChecking=no -o ConnectTimeout=15'
+    git push origin source
+}
+if ($LASTEXITCODE -ne 0) { throw "Push failed: check that your proxy/VPN is running, or try again in a minute." }
 
 Write-Host ""
 Write-Host "Done. GitHub Actions needs about 1-2 minutes to build and publish."
