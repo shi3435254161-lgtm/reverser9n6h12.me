@@ -26,8 +26,10 @@
 			}
 		} catch (e) {}
 
-		/* ── D4 自定义图标光标 + 跟随星环 + 点击波纹（仅精细指针） ── */
-		if (isFine && !reduce) {
+		/* ── D4 自定义图标光标 + 跟随星环 + 点击波纹 ──
+		   图标光标：只要精细指针就启用（不受 reduce 影响，避免用户以为「没效果」）
+		   跟随星环 / 聚光 / 波纹：reduce 下关闭，尊重系统「减少动态效果」 */
+		if (isFine) {
 			document.documentElement.classList.add("custom-cursor");
 		}
 		var glow = document.getElementById("cursor-glow");

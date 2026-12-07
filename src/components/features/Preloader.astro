@@ -273,11 +273,6 @@
   (function () {
     var el = document.getElementById("preloader");
     if (!el) return;
-    // swup 切页 / 同会话二次进入不重播
-    if (sessionStorage.getItem("preloaderShown") === "1") {
-      el.remove();
-      return;
-    }
 
     var fill = document.getElementById("pl-bar-fill");
     var pctEl = document.getElementById("pl-pct");
@@ -337,7 +332,6 @@
       setTimeout(done, remaining);
     }
 
-    sessionStorage.setItem("preloaderShown", "1");
     if (document.readyState === "interactive" || document.readyState === "complete") {
       scheduleDone();
     } else {
