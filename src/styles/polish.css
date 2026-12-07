@@ -21,6 +21,13 @@ html.dark body::after {
 	mix-blend-mode: soft-light;
 }
 
+/* ── 修复：全屏壁纸容器 z-index:-1 会让首屏文字层（标题下的 GitHub/邮件/RSS 按钮）
+   整体落在 body 之下，点击被 body 吃掉，看起来像摆设。
+   提到 0 之后壁纸仍在正文之下，文字层可正常命中。 ── */
+html[data-wallpaper-mode="fullscreen"] #wallpaper-wrapper {
+	z-index: 0 !important;
+}
+
 /* ── A4 暗色壁纸压暗，避免夜里刺眼 ── */
 html.dark #wallpaper-wrapper img {
 	filter: brightness(0.72) saturate(0.9);

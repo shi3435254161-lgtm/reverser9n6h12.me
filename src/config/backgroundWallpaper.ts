@@ -78,9 +78,9 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 			titleSize: "4.5rem",
 			// 主页横幅副标题
 			subtitle: [
-				"悟已往之不鉴，知来者之可追",
-				"源于热爱而去逆向",
-				"在字节之间，把「怎么做」追问成「为什么」",
+				"悟已往之不谏，知来者之可追",
+				"把黑盒拆开，是会上瘾的",
+				"地基打得慢，但不想塌",
 			],
 			// 主页横幅副标题字体大小
 			subtitleSize: "1.5rem",
