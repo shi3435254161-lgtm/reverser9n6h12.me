@@ -270,7 +270,7 @@ html.is-animating .transition-main {
 	}
 	html.custom-cursor,
 	html.custom-cursor body {
-		cursor: url("/img/cursor/default.svg") 3 2, auto;
+		cursor: url("/img/cursor/default.svg") 5 3, auto;
 	}
 	html.custom-cursor a,
 	html.custom-cursor button,
@@ -281,12 +281,12 @@ html.is-animating .transition-main {
 	html.custom-cursor .btn-plain,
 	html.custom-cursor .social-btn,
 	html.custom-cursor .radar-axis-chip {
-		cursor: url("/img/cursor/pointer.svg") 14 14, pointer;
+		cursor: url("/img/cursor/pointer.svg") 12 12, pointer;
 	}
 	html.custom-cursor input:not([type="button"]):not([type="submit"]),
 	html.custom-cursor textarea,
 	html.custom-cursor [contenteditable="true"] {
-		cursor: url("/img/cursor/text.svg") 12 12, text;
+		cursor: url("/img/cursor/text.svg") 12 11, text;
 	}
 }
 html.dark #cursor-glow {
@@ -297,17 +297,18 @@ html.dark #cursor-glow {
 	);
 }
 
-/* ── 自定义赛博跟随星环 & 点击波纹 ── */
+/* ── 自定义跟随光环 & 点击涟漪（柔光版，贴合站点粉紫色调） ── */
 #cursor-ring {
 	position: fixed;
 	left: 0;
 	top: 0;
-	width: 34px;
-	height: 34px;
-	margin: -17px 0 0 -17px;
+	width: 30px;
+	height: 30px;
+	margin: -15px 0 0 -15px;
 	border-radius: 50%;
-	border: 1.5px solid color-mix(in oklch, var(--primary) 55%, transparent);
-	background: color-mix(in oklch, var(--primary) 4%, transparent);
+	border: 1px solid color-mix(in oklch, var(--primary) 34%, transparent);
+	background: color-mix(in oklch, var(--primary) 5%, transparent);
+	box-shadow: 0 0 12px color-mix(in oklch, var(--primary) 10%, transparent);
 	pointer-events: none;
 	z-index: 9998;
 	opacity: 0;
@@ -324,11 +325,11 @@ html.dark #cursor-glow {
 	will-change: transform;
 }
 #cursor-ring .cursor-ring-core {
-	width: 4px;
-	height: 4px;
+	width: 3px;
+	height: 3px;
 	border-radius: 50%;
-	background: var(--primary);
-	opacity: 0.55;
+	background: color-mix(in oklch, var(--primary) 72%, transparent);
+	opacity: 0.5;
 	transition: transform 0.2s ease, opacity 0.2s ease;
 }
 @media (pointer: fine) {
@@ -342,28 +343,28 @@ html.dark #cursor-glow {
 	}
 }
 #cursor-ring.is-hover {
-	width: 46px;
-	height: 46px;
-	margin: -23px 0 0 -23px;
-	border-color: color-mix(in oklch, var(--primary) 82%, transparent);
-	background: color-mix(in oklch, var(--primary) 10%, transparent);
+	width: 40px;
+	height: 40px;
+	margin: -20px 0 0 -20px;
+	border-color: color-mix(in oklch, var(--primary) 52%, transparent);
+	background: color-mix(in oklch, var(--primary) 8%, transparent);
 }
 #cursor-ring.is-hover .cursor-ring-core {
 	transform: scale(1.6);
 	opacity: 0.9;
 }
 #cursor-ring.is-text {
-	width: 18px;
-	height: 30px;
-	margin: -15px 0 0 -9px;
-	border-radius: 8px;
-	border-color: color-mix(in oklch, var(--primary) 42%, transparent);
+	width: 16px;
+	height: 26px;
+	margin: -13px 0 0 -8px;
+	border-radius: 7px;
+	border-color: color-mix(in oklch, var(--primary) 30%, transparent);
 }
 #cursor-ring.is-down {
-	width: 24px;
-	height: 24px;
-	margin: -12px 0 0 -12px;
-	border-color: var(--primary);
+	width: 22px;
+	height: 22px;
+	margin: -11px 0 0 -11px;
+	border-color: color-mix(in oklch, var(--primary) 62%, transparent);
 }
 .cursor-ripple {
 	position: fixed;
@@ -371,18 +372,19 @@ html.dark #cursor-glow {
 	height: 12px;
 	margin: -6px 0 0 -6px;
 	border-radius: 50%;
-	border: 1.5px solid color-mix(in oklch, var(--primary) 80%, transparent);
+	border: 1px solid color-mix(in oklch, var(--primary) 46%, transparent);
+	background: color-mix(in oklch, var(--primary) 8%, transparent);
 	pointer-events: none;
 	z-index: 9997;
-	animation: cursor-burst 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+	animation: cursor-burst 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 @keyframes cursor-burst {
 	0% {
-		transform: scale(0.6);
-		opacity: 0.85;
+		transform: scale(0.7);
+		opacity: 0.55;
 	}
 	100% {
-		transform: scale(3.6);
+		transform: scale(2.6);
 		opacity: 0;
 	}
 }

@@ -1,89 +1,53 @@
 ---
-// 首访加载屏：赛博逆向星环 + Hex 解码徽标（sessionStorage 控制同会话只播一次）
-// pointer-events: none 确保不拦截早期点击；1.1s 兜底必收起
+// 首屏加载：一朵慢慢绽开的樱花 + 细进度线（软色、低对比，贴合站点气质）
+// pointer-events: none 确保不拦截早期点击；1.15s 兜底必收起
 ---
 
 <div id="preloader" aria-hidden="true">
-  <div class="preloader-grid"></div>
-  <div class="preloader-stage">
-    <div class="preloader-emblem">
-      <svg class="preloader-svg" viewBox="0 0 160 160" width="160" height="160" fill="none">
-        <defs>
-          <linearGradient id="pl-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="oklch(0.76 0.2 var(--hue, 280))" />
-            <stop offset="50%" stop-color="oklch(0.68 0.22 calc(var(--hue, 280) + 32))" />
-            <stop offset="100%" stop-color="oklch(0.8 0.16 calc(var(--hue, 280) - 24))" />
-          </linearGradient>
-        </defs>
+  <div class="pl-wash"></div>
+  <div class="pl-stage">
+    <svg class="pl-flower" viewBox="0 0 200 200" fill="none" aria-hidden="true">
+      <defs>
+        <radialGradient id="pl-petal" cx="50%" cy="88%" r="72%">
+          <stop offset="0%" stop-color="oklch(0.97 0.045 calc(var(--hue, 280) + 62))" />
+          <stop offset="55%" stop-color="oklch(0.91 0.08 calc(var(--hue, 280) + 42))" />
+          <stop offset="100%" stop-color="oklch(0.84 0.1 calc(var(--hue, 280) + 20))" />
+        </radialGradient>
+        <linearGradient id="pl-line" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="oklch(0.86 0.09 calc(var(--hue, 280) + 30))" />
+          <stop offset="100%" stop-color="oklch(0.8 0.1 calc(var(--hue, 280) - 10))" />
+        </linearGradient>
+      </defs>
 
-        <!-- 外圈刻度环（顺时针慢转） -->
-        <g class="pl-ring-outer">
-          <circle cx="80" cy="80" r="72" stroke="url(#pl-grad)" stroke-opacity="0.22" stroke-width="1" />
-          <circle
-            cx="80"
-            cy="80"
-            r="72"
-            stroke="url(#pl-grad)"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-dasharray="28 18 6 18 46 24"
-          />
-          <circle cx="80" cy="8" r="2.6" fill="oklch(0.82 0.2 var(--hue, 280))" />
-          <circle cx="80" cy="152" r="2" fill="oklch(0.75 0.18 calc(var(--hue, 280) + 30))" />
+      <g class="pl-ring">
+        <circle cx="100" cy="100" r="86" stroke="url(#pl-line)" stroke-opacity="0.16" stroke-width="1" stroke-dasharray="2 9" />
+      </g>
+
+      <g class="pl-petals">
+        <g transform="rotate(0 100 100)">
+          <path class="pl-petal" d="M100 100 C84 92 76 68 88 48 C94 39 99 45 100 53 C101 45 106 39 112 48 C124 68 116 92 100 100 Z" fill="url(#pl-petal)" stroke="oklch(0.86 0.09 calc(var(--hue, 280) + 26) / 0.85)" stroke-width="1" />
         </g>
-
-        <!-- 内圈虚线追踪环（逆时针旋转） -->
-        <g class="pl-ring-inner">
-          <circle
-            cx="80"
-            cy="80"
-            r="56"
-            stroke="url(#pl-grad)"
-            stroke-opacity="0.6"
-            stroke-width="1.5"
-            stroke-dasharray="3 7"
-          />
-          <path
-            d="M 80 24 A 56 56 0 0 1 136 80"
-            stroke="url(#pl-grad)"
-            stroke-width="2.5"
-            stroke-linecap="round"
-          />
+        <g transform="rotate(72 100 100)">
+          <path class="pl-petal" d="M100 100 C84 92 76 68 88 48 C94 39 99 45 100 53 C101 45 106 39 112 48 C124 68 116 92 100 100 Z" fill="url(#pl-petal)" stroke="oklch(0.86 0.09 calc(var(--hue, 280) + 26) / 0.85)" stroke-width="1" />
         </g>
+        <g transform="rotate(144 100 100)">
+          <path class="pl-petal" d="M100 100 C84 92 76 68 88 48 C94 39 99 45 100 53 C101 45 106 39 112 48 C124 68 116 92 100 100 Z" fill="url(#pl-petal)" stroke="oklch(0.86 0.09 calc(var(--hue, 280) + 26) / 0.85)" stroke-width="1" />
+        </g>
+        <g transform="rotate(216 100 100)">
+          <path class="pl-petal" d="M100 100 C84 92 76 68 88 48 C94 39 99 45 100 53 C101 45 106 39 112 48 C124 68 116 92 100 100 Z" fill="url(#pl-petal)" stroke="oklch(0.86 0.09 calc(var(--hue, 280) + 26) / 0.85)" stroke-width="1" />
+        </g>
+        <g transform="rotate(288 100 100)">
+          <path class="pl-petal" d="M100 100 C84 92 76 68 88 48 C94 39 99 45 100 53 C101 45 106 39 112 48 C124 68 116 92 100 100 Z" fill="url(#pl-petal)" stroke="oklch(0.86 0.09 calc(var(--hue, 280) + 26) / 0.85)" stroke-width="1" />
+        </g>
+        <circle cx="100" cy="100" r="9" fill="oklch(0.96 0.04 calc(var(--hue, 280) + 50) / 0.85)" />
+        <circle cx="100" cy="100" r="3.2" fill="oklch(0.76 0.11 calc(var(--hue, 280) + 10))" />
+      </g>
+    </svg>
 
-        <!-- 中心六边形逆向准星 & 萤火之翼 -->
-        <polygon
-          class="pl-hex"
-          points="80,41 114,60.5 114,99.5 80,119 46,99.5 46,60.5"
-          stroke="url(#pl-grad)"
-          stroke-width="1.5"
-          stroke-opacity="0.55"
-        />
-        <path
-          class="pl-sigil"
-          d="M 80 54 C 66 58, 56 71, 61 84 C 65 93, 74 96, 80 105 C 86 96, 95 93, 99 84 C 104 71, 94 58, 80 54 Z"
-          stroke="url(#pl-grad)"
-          stroke-width="2.2"
-          stroke-linejoin="round"
-        />
-        <circle class="pl-core" cx="80" cy="78" r="4.5" fill="url(#pl-grad)" />
-        <line x1="80" y1="31" x2="80" y2="41" stroke="url(#pl-grad)" stroke-width="1.4" stroke-opacity="0.7" />
-        <line x1="80" y1="119" x2="80" y2="129" stroke="url(#pl-grad)" stroke-width="1.4" stroke-opacity="0.7" />
-        <line x1="31" y1="80" x2="41" y2="80" stroke="url(#pl-grad)" stroke-width="1.4" stroke-opacity="0.7" />
-        <line x1="119" y1="80" x2="129" y2="80" stroke="url(#pl-grad)" stroke-width="1.4" stroke-opacity="0.7" />
-      </svg>
-    </div>
+    <div class="pl-word">OVERTHINKER</div>
+    <div class="pl-sub">悟已往之不谏，知来者之可追</div>
 
-    <div class="preloader-meta">
-      <div class="preloader-tag">0x9N6H12 // SYM.INIT</div>
-      <div class="preloader-title" data-text="OVERTHINKER">OVERTHINKER</div>
-      <div class="preloader-bar-wrap">
-        <div class="preloader-bar">
-          <div class="preloader-bar-fill" id="pl-bar-fill"></div>
-        </div>
-        <span class="preloader-pct" id="pl-pct">00%</span>
-      </div>
-    </div>
+    <div class="pl-bar"><div class="pl-bar-fill" id="pl-bar-fill"></div></div>
   </div>
 </div>
 
@@ -95,177 +59,126 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--page-bg, #faf9fc);
-    opacity: 1;
+    background: var(--page-bg, #fbf9fd);
     pointer-events: none;
-    transition:
-      opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-      transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-      filter 0.42s ease;
     overflow: hidden;
+    opacity: 1;
+    transition: opacity 0.45s ease, filter 0.45s ease;
   }
   html.dark #preloader {
-    background: var(--page-bg, #100e16);
+    background: var(--page-bg, #12101a);
   }
   #preloader.done {
     opacity: 0;
-    transform: scale(1.03);
-    filter: blur(6px);
+    filter: blur(4px);
   }
 
-  .preloader-grid {
+  .pl-wash {
     position: absolute;
-    inset: 0;
-    background-image:
-      radial-gradient(circle at 50% 45%, color-mix(in oklch, var(--primary) 14%, transparent), transparent 55%),
-      linear-gradient(to right, color-mix(in oklch, var(--primary) 6%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in oklch, var(--primary) 6%, transparent) 1px, transparent 1px);
-    background-size: 100% 100%, 32px 32px, 32px 32px;
-    mask-image: radial-gradient(circle at 50% 50%, black 22%, transparent 74%);
-    -webkit-mask-image: radial-gradient(circle at 50% 50%, black 22%, transparent 74%);
-    opacity: 0.7;
+    inset: -20%;
+    background: radial-gradient(42% 46% at 50% 46%,
+      color-mix(in oklch, var(--primary) 7%, transparent),
+      transparent 68%);
+  }
+  html.dark .pl-wash {
+    opacity: 0.6;
   }
 
-  .preloader-stage {
+  .pl-stage {
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1rem;
+    gap: 0.8rem;
   }
 
-  .preloader-emblem {
-    position: relative;
-    width: 148px;
-    height: 148px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    filter: drop-shadow(0 0 18px color-mix(in oklch, var(--primary) 28%, transparent));
-  }
-
-  .preloader-svg {
-    width: 100%;
-    height: 100%;
+  .pl-flower {
+    width: 196px;
+    height: 196px;
     overflow: visible;
   }
 
-  .pl-ring-outer {
-    transform-origin: 80px 80px;
-    animation: pl-spin-cw 4.2s linear infinite;
+  .pl-ring {
+    transform-origin: 100px 100px;
+    animation: pl-spin 28s linear infinite;
   }
-  .pl-ring-inner {
-    transform-origin: 80px 80px;
-    animation: pl-spin-ccw 2.4s linear infinite;
+  .pl-petals {
+    transform-origin: 100px 100px;
+    animation: pl-breathe 5.5s ease-in-out 1s infinite;
   }
-  .pl-hex {
-    stroke-dasharray: 240;
-    stroke-dashoffset: 240;
-    animation: pl-draw 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  .pl-petal {
+    transform-origin: 100px 100px;
+    animation: pl-bloom 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
-  .pl-sigil {
-    stroke-dasharray: 160;
-    stroke-dashoffset: 160;
-    animation: pl-draw 0.65s 0.08s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  .pl-petals > g:nth-child(1) .pl-petal { animation-delay: 0.02s; }
+  .pl-petals > g:nth-child(2) .pl-petal { animation-delay: 0.09s; }
+  .pl-petals > g:nth-child(3) .pl-petal { animation-delay: 0.16s; }
+  .pl-petals > g:nth-child(4) .pl-petal { animation-delay: 0.23s; }
+  .pl-petals > g:nth-child(5) .pl-petal { animation-delay: 0.3s; }
+
+  .pl-word {
+    font-family: var(--font-sans, ui-sans-serif), sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.28em;
+    text-indent: 0.28em;
+    color: var(--text-2, #574d67);
+    opacity: 0;
+    animation: pl-rise 0.8s ease 0.25s forwards;
   }
-  .pl-core {
-    transform-origin: 80px 78px;
-    animation: pl-pulse 1.2s ease-in-out infinite;
+  html.dark .pl-word {
+    color: var(--text-1, #ece9f5);
   }
 
-  .preloader-meta {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.42rem;
+  .pl-sub {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: var(--text-3, #9b93ad);
+    opacity: 0;
+    animation: pl-rise 0.8s ease 0.4s forwards;
   }
 
-  .preloader-tag {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.68rem;
-    letter-spacing: 0.2em;
-    color: var(--primary);
-    opacity: 0.85;
-  }
-
-  .preloader-title {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.96rem;
-    font-weight: 700;
-    letter-spacing: 0.36em;
-    padding-left: 0.36em;
-    background: linear-gradient(
-      90deg,
-      oklch(0.66 0.18 var(--hue, 280)),
-      oklch(0.74 0.22 calc(var(--hue, 280) + 32)),
-      oklch(0.66 0.18 var(--hue, 280))
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .preloader-bar-wrap {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-    margin-top: 0.15rem;
-  }
-
-  .preloader-bar {
-    width: 124px;
-    height: 3px;
+  .pl-bar {
+    margin-top: 0.3rem;
+    width: 150px;
+    height: 2px;
     border-radius: 999px;
-    background: color-mix(in oklch, var(--primary) 16%, transparent);
+    background: color-mix(in oklch, var(--primary) 13%, transparent);
     overflow: hidden;
+    opacity: 0;
+    animation: pl-rise 0.8s ease 0.5s forwards;
   }
-
-  .preloader-bar-fill {
+  .pl-bar-fill {
     width: 0%;
     height: 100%;
     border-radius: 999px;
-    background: linear-gradient(
-      90deg,
-      oklch(0.68 0.19 var(--hue, 280)),
-      oklch(0.76 0.22 calc(var(--hue, 280) + 36))
-    );
-    box-shadow: 0 0 10px color-mix(in oklch, var(--primary) 55%, transparent);
-    transition: width 0.12s ease-out;
+    background: linear-gradient(90deg,
+      oklch(0.88 0.07 calc(var(--hue, 280) + 34)),
+      oklch(0.78 0.1 calc(var(--hue, 280) - 6)));
+    transition: width 0.26s ease-out;
   }
 
-  .preloader-pct {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    font-size: 0.68rem;
-    font-variant-numeric: tabular-nums;
-    color: var(--primary);
-    opacity: 0.8;
-    min-width: 2.3em;
-  }
-
-  @keyframes pl-spin-cw {
+  @keyframes pl-spin {
     to { transform: rotate(360deg); }
   }
-  @keyframes pl-spin-ccw {
-    to { transform: rotate(-360deg); }
+  @keyframes pl-bloom {
+    from { opacity: 0; transform: scale(0.55) rotate(-8deg); }
+    to { opacity: 1; transform: scale(1) rotate(0deg); }
   }
-  @keyframes pl-draw {
-    to { stroke-dashoffset: 0; }
+  @keyframes pl-breathe {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.03); opacity: 0.94; }
   }
-  @keyframes pl-pulse {
-    0%, 100% { transform: scale(1); opacity: 0.88; }
-    50% { transform: scale(1.38); opacity: 1; }
+  @keyframes pl-rise {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .pl-ring-outer, .pl-ring-inner, .pl-hex, .pl-sigil, .pl-core {
-      animation: none !important;
-      stroke-dashoffset: 0 !important;
-    }
-    #preloader {
-      transition: opacity 0.2s ease;
-      transform: none !important;
-      filter: none !important;
-    }
+    .pl-ring, .pl-petals { animation: none; }
+    .pl-petal { animation: none; opacity: 1; }
+    .pl-word, .pl-sub, .pl-bar { animation: none; opacity: 1; }
+    #preloader { transition: opacity 0.2s ease; filter: none !important; }
   }
 </style>
 
@@ -275,37 +188,21 @@
     if (!el) return;
 
     var fill = document.getElementById("pl-bar-fill");
-    var pctEl = document.getElementById("pl-pct");
-    var titleEl = el.querySelector(".preloader-title");
-    var targetTitle = "OVERTHINKER";
-    var glyphs = "0123456789ABCDEF#%";
     var pct = 0;
     var start = performance.now();
     var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    function renderFrame(progress) {
-      var clamped = Math.min(100, Math.round(progress * 100));
-      if (clamped > pct) pct = clamped;
+    function render(p) {
+      var next = Math.min(100, Math.round(p * 100));
+      if (next > pct) pct = next;
       if (fill) fill.style.width = pct + "%";
-      if (pctEl) pctEl.textContent = (pct < 10 ? "0" : "") + pct + "%";
-      if (titleEl && !reduce) {
-        var locked = Math.floor(progress * targetTitle.length);
-        var out = "";
-        for (var i = 0; i < targetTitle.length; i++) {
-          out += i < locked ? targetTitle[i] : glyphs[(i * 7 + Math.floor(progress * 40)) % glyphs.length];
-        }
-        titleEl.textContent = out;
-      }
     }
 
     var rafId = 0;
     function tick() {
-      var elapsed = performance.now() - start;
-      var p = Math.min(0.92, elapsed / 420);
-      renderFrame(p);
-      if (p < 0.92 && el.dataset.done !== "1") {
-        rafId = requestAnimationFrame(tick);
-      }
+      var p = Math.min(0.9, (performance.now() - start) / 460);
+      render(p);
+      if (p < 0.9 && el.dataset.done !== "1") rafId = requestAnimationFrame(tick);
     }
     if (!reduce) rafId = requestAnimationFrame(tick);
 
@@ -313,22 +210,16 @@
       if (el.dataset.done === "1") return;
       el.dataset.done = "1";
       cancelAnimationFrame(rafId);
-      renderFrame(1);
-      if (titleEl) titleEl.textContent = targetTitle;
+      render(1);
       setTimeout(function () {
         el.classList.add("done");
-        setTimeout(function () {
-          el.remove();
-        }, 440);
-      }, reduce ? 40 : 120);
+        setTimeout(function () { el.remove(); }, 480);
+      }, reduce ? 40 : 130);
     }
 
     function scheduleDone() {
-      if (reduce) {
-        done();
-        return;
-      }
-      var remaining = Math.max(140, 380 - (performance.now() - start));
+      if (reduce) { done(); return; }
+      var remaining = Math.max(160, 480 - (performance.now() - start));
       setTimeout(done, remaining);
     }
 
@@ -337,7 +228,6 @@
     } else {
       document.addEventListener("DOMContentLoaded", scheduleDone, { once: true });
     }
-    // 兜底上限：任何异常 1.1s 必收起
-    setTimeout(done, 1100);
+    setTimeout(done, 1150);
   })();
 </script>
