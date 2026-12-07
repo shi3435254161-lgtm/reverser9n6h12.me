@@ -69,7 +69,7 @@ export const aboutConfig = {
 	badges: [
 		{ icon: "material-symbols:terminal", label: "CTF / 逆向" },
 		{ icon: "material-symbols:android", label: "移动安全" },
-		{ icon: "material-symbols:psychology", label: "AI 安全" },
+		{ icon: "material-symbols:psychology", label: "AI" },
 		{ icon: "material-symbols:school", label: "终身学习者" },
 	] as AboutBadge[],
 
@@ -129,20 +129,20 @@ export const aboutConfig = {
 		],
 	} as AboutPersonality,
 
-	/** 「能力星图」：6 维 SVG 雷达图（0-100） */
+	/** 「能力星图」：6 维 SVG 雷达图（0-100），按自评从高到低排列 */
 	radar: [
-		{ label: "静态逆向", value: 72, note: "IDA · Ghidra" },
-		{ label: "移动安全", value: 66, note: "JADX · Frida" },
-		{ label: "二进制 Pwn", value: 68, note: "gdb · pwn.college" },
-		{ label: "混淆对抗", value: 56, note: "控制流 · 反调试" },
-		{ label: "AI 安全", value: 60, note: "模型与提示对抗" },
-		{ label: "工程脚本", value: 78, note: "Python · Bash · JS" },
+		{ label: "AI", value: 72, note: "模型应用 · 提示工程" },
+		{ label: "二进制 Pwn", value: 38, note: "gdb · pwn.college" },
+		{ label: "移动安全", value: 34, note: "JADX · Frida" },
+		{ label: "混淆对抗", value: 26, note: "控制流 · 反调试" },
+		{ label: "静态逆向", value: 22, note: "IDA · Ghidra" },
+		{ label: "工程脚本", value: 10, note: "Python · Bash · JS" },
 	] as AboutRadarAxis[],
 
 	/** 「当前切面」：近况与日常状态卡片 */
 	vibe: [
 		{ icon: "material-symbols:radar-rounded", label: "当前主线", value: "pwn.college & CET-6 冲刺" },
-		{ icon: "material-symbols:memory-rounded", label: "研究焦点", value: "Android 逆向 / 系统提权 / AI 安全" },
+		{ icon: "material-symbols:memory-rounded", label: "研究焦点", value: "Android 逆向 / 系统提权 / AI 应用" },
 		{ icon: "material-symbols:edit-note-rounded", label: "记录方式", value: "Obsidian 双链笔记 → Firefly 归档" },
 		{ icon: "material-symbols:auto-awesome-rounded", label: "信条", value: "Slow is smooth, smooth is fast." },
 	] as AboutVibeItem[],
