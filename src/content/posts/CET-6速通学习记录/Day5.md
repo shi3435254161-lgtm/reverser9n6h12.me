@@ -1,7 +1,7 @@
 ---
 title: Day5
 published: 2026-12-08
-draft: true
+draft: false
 description: 累死了，翻译好难
 category: CET
 tags:
