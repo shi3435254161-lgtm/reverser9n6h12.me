@@ -133,7 +133,8 @@ if (-not $done) {
         $connect = Find-Connect
         if ($connect) {
             Write-Host "  direct push failed, trying local proxy port $proxyPort ..."
-            $sshCmd = 'ssh -o ProxyCommand="' + $connect + ' -H 127.0.0.1:' + $proxyPort + ' %h %p" -o StrictHostKeyChecking=no -o ConnectTimeout=15'
+            $connectArg = ($connect -replace '\\', '/')
+            $sshCmd = 'ssh -o ProxyCommand="' + $connectArg + ' -H 127.0.0.1:' + $proxyPort + ' %h %p" -o StrictHostKeyChecking=no -o ConnectTimeout=15'
             if ((Push-Once $sshCmd) -eq 0) { $done = $true }
         } else {
             Write-Host "  proxy port $proxyPort is open but connect.exe was not found." -ForegroundColor Yellow
