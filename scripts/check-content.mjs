@@ -55,6 +55,13 @@ function check(file) {
 	} else if (Number.isNaN(new Date(data.published).getTime())) {
 		problems.push([rel, "published 不是合法日期"]);
 	}
+	// 空值陷阱：draft: 后面什么都不写 => null，会让 schema 校验失败
+	for (const key of ["draft", "pinned", "comment"]) {
+		if (key in data && data[key] === null) {
+			problems.push([rel, `${key}: 是空的（写成 true 或 false）`]);
+		}
+	}
+
 	// 常见事故：写了两个 --- 头，第二段被当成正文
 	const bodyHead = (parsed.content || "").trimStart().slice(0, 40);
 	if (/^---\s*\n(title|published)\s*:/m.test(bodyHead)) {
