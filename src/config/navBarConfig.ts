@@ -22,11 +22,6 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		icon: "material-symbols:article",
 		children: [LinkPresets.Archive, LinkPresets.Tags, LinkPresets.Categories, LinkPresets.Series],
 	});
-	links.push({
-		name: "面板",
-		url: "/dashboard/",
-		icon: "material-symbols:dashboard-rounded",
-	});
 	links.push(LinkPresets.Friends);
 
 	// 关于
