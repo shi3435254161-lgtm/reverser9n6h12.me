@@ -463,6 +463,26 @@ img[data-img-state="loaded"] {
 	100% { background-position: -200% 0; }
 }
 
+
+/* ── 首页底部留白：系列卡 → 分页 → 页面下边缘 ── */
+.series-strip {
+	margin-bottom: 2.25rem;
+}
+.pagination-wrapper {
+	margin-top: 0.25rem;
+	margin-bottom: 3.5rem;
+}
+@media (max-width: 767px) {
+	.series-strip {
+		margin-bottom: 1.5rem;
+	}
+	.pagination-wrapper {
+		margin-top: 0.25rem;
+		/* 移动端底部已有 TabBar 的 padding，这里只留一点余量 */
+		margin-bottom: 1.75rem;
+	}
+}
+
 /* ── 关于页模块卡片微光泽 ── */
 .module-card {
 	transition:
