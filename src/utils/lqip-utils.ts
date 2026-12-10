@@ -111,6 +111,13 @@ export function initImageLoadFadeIn(): void {
 			revealImage(img, placeholder);
 		} else {
 			img.dataset.imgState = "loading";
+			// 弱网兜底：6 秒还没加载完就收起 shimmer，露出 LQIP 渐变，避免一直空白等待
+			window.setTimeout(() => {
+				if (img.dataset.imgState !== "loading") return;
+				img.dataset.imgState = "stalled";
+				img.style.opacity = "0";
+				placeholder.classList.add("loaded");
+			}, 6000);
 			img.addEventListener(
 				"load",
 				() => revealImage(img, placeholder),
