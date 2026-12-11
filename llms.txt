@@ -1,0 +1,30 @@
+﻿# OVERTHINKER
+> CTF二进制安全，移动端系统安全日常，时不时分享自己的笔记与文章，记录生活，向前进步
+
+## Key Pages
+- [主页](https://reverser9n6h12.me/)
+- [归档](https://reverser9n6h12.me/archive/)
+- [关于我](https://reverser9n6h12.me/about/)
+- [友链](https://reverser9n6h12.me/friends/): 这里是我的朋友们，欢迎互相访问交流
+
+## Recent Posts
+- [Day7](https://reverser9n6h12.me/posts/cet-6%E9%80%9F%E9%80%9A%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95/day7/): 倒计时两天，加油
+- [Day6](https://reverser9n6h12.me/posts/cet-6%E9%80%9F%E9%80%9A%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95/day6/): 还有三天，有点紧张
+- [Day5](https://reverser9n6h12.me/posts/cet-6%E9%80%9F%E9%80%9A%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95/day5/): 累死了，翻译好难
+- [Day4](https://reverser9n6h12.me/posts/cet-6%E9%80%9F%E9%80%9A%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95/day4/): 阅读部分2，今天有点困
+- [CET-6 速通 Day 3：26-6.2-part1-选填&短文匹配](https://reverser9n6h12.me/posts/cet-6%E9%80%9F%E9%80%9A%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95/day3-26-62-part1/): 26 年 6 月第二套阅读选词填空复盘：be prone to 与 fragile 辨析及高频生词整理。
+- [CET-6 速通 Day 2：26-6.1-2-听力&写译部分](https://reverser9n6h12.me/posts/cet-6%E9%80%9F%E9%80%9A%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95/day2-26-61-part2/): 26 年 6 月第一套听力与写译复盘：零基础听力磨耳方法、医疗科技翻译素材与作文纠错。
+- [CET-6 速通 Day 1：26-6.1-阅读部分](https://reverser9n6h12.me/posts/cet-6%E9%80%9F%E9%80%9A%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95/day1-26-61-part1/): 26 年 6 月第一套阅读复盘：选词填空词汇梳理、短文匹配关键词定位法与仔细阅读排除思路。
+- [CET-6速通-在此之前](https://reverser9n6h12.me/posts/cet-6%E9%80%9F%E9%80%9A%E5%AD%A6%E4%B9%A0%E8%AE%B0%E5%BD%95/before-the-planing/): 用十天时间极限速通六级：交代当前 3500+ 词汇基础、听力短板与 5 套真题刷题计划。
+- [x86-64 汇编：open、read、write](https://reverser9n6h12.me/posts/pwn/linux/knowledge/readopenwrite/): 三个系统调用的寄存器约定与调用号：rax 放调用号，rdi/rsi/rdx 放参数，返回负 errno 即失败。
+- [进程启动时的栈：argc 与 argv](https://reverser9n6h12.me/posts/pwn/knowledge/argvargcenvp/): [rsp] 是 argc，[rsp+8] 是 argv[0]，[rsp+16] 是 argv[1]，每个条目都是 8 字节指针。
+- [Integer to String：手写 itoa](https://reverser9n6h12.me/posts/pwn/computing-101/number-as-string/interger-to-string/): 循环取余压栈、再逆序弹出写入缓冲区，注意 count 与空值边界，否则 harness 直接 -11 崩掉。
+- [Divide and Remainder：用 div 拆数字](https://reverser9n6h12.me/posts/pwn/computing-101/number-as-string/divide-and-remainder/): div 除的是 rdx:rax 拼成的 128 位，先清 rdx、除数必须放寄存器，商在 rax、余数在 rdx。
+- [Sum Them All：从栈上取 argc 与 argv](https://reverser9n6h12.me/posts/pwn/computing-101/number-as-string/sum-them-all/): 进程启动时 [rsp] 是 argc，[rsp+8] 起是 argv 指针表；字符串本体在别处，要再解引用一次。
+- [Two Digits：atoi 解析两位数字](https://reverser9n6h12.me/posts/pwn/computing-101/number-as-string/two-digits/): 先取字符减 0x30 得到数字，乘 10 后加上第二位，两次 atoi_digit 拼出整数。
+- [Swap Case：xor 0x20 翻转大小写](https://reverser9n6h12.me/posts/pwn/computing-101/assembly-assortment/swap-case/): or 只会变小写、and 只会变大写，只有 xor 0x20 是真正的翻转。原地遍历到 NUL 即可。
+- [Uppercase a String：and 0xDF 转大写](https://reverser9n6h12.me/posts/pwn/computing-101/assembly-assortment/uppercase-a-string/): 0x20 是大小写位，用 0xDF 掩码把它清掉；配合循环遍历到 NUL，整串小写转大写。
+- [movsx、movzx](https://reverser9n6h12.me/posts/pwn/computing-101/assembly-assortment/movsxmovzx/): MOVSX 用符号位扩展填充高位，MOVZX 用 0 填充，区别在于源操作数是否为负数。
+- [Using Your Own Frame：用栈帧做字符计数](https://reverser9n6h12.me/posts/pwn/computing-101/stack/using-your-own-frame/): 三段循环：清空 256 字节栈帧、把输入字节限制在 0~255、统计命中数。这题搓了将近一天。
+- [Stack：分配并清零栈帧](https://reverser9n6h12.me/posts/pwn/computing-101/stack/stack/): sub rsp 划出 256 字节，逐字节清零，再用 add rsp 把栈指针还回去，否则 ret 会跳飞。
+- [Saving Caller-Saved Registers：保存调用者寄存器](https://reverser9n6h12.me/posts/pwn/computing-101/control-flow/saving-caller-saved-registers/): 调用 clobber_function 前后压栈、弹栈，保住 rax 到 r11 的值，再让 flag_function 拿到正确参数。
